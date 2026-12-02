@@ -1,40 +1,28 @@
 import {
   estado, t, iniciarIdioma, cargarIdioma, temaActual, aplicarTema,
-  cargarDatos, nombreCurso, etiquetaClase, el, tarjetaMensaje,
+  cargarDatos, nombreCurso, paisesOrdenados, el, tarjetaMensaje,
 } from './comun.js';
-import { validarTestimonio } from './validar.js';
+import { validarTestimonio, CURSO_OTRO, limpiarTexto } from './validar.js';
 import { crearArchivoURL, GUIA_URL } from './config.js';
 
 const $ = (id) => document.getElementById(id);
 let datos = null;
 const vista = { curso: 'todos', inicio: 0, fin: 0, historial: [] };
 
-const temaClase = (c) => (c.tema ? c.tema[estado.idioma] || c.tema.es : t('proximamente'));
-const clasesDe = (curso) => (datos.clasesPorCurso[curso] ? datos.clasesPorCurso[curso].clases : null);
 const delCurso = () => datos.mensajes.filter((m) => vista.curso === 'todos' || m.curso === vista.curso);
 
 /* ---------- Selector de curso ---------- */
 function pintarCursos() {
+  const cantidad = (id) => datos.mensajes.filter((m) => id === 'todos' || m.curso === id).length;
   const opciones = [{ id: 'todos', texto: t('filtro_todos') },
-    ...datos.cursos.map((c) => ({ id: c.id, texto: nombreCurso(datos.cursos, c.id, true) }))];
+    ...datos.cursos.map((c) => ({ id: c.id, texto: nombreCurso(datos.cursos, c.id, true) })),
+    ...(cantidad(CURSO_OTRO) ? [{ id: CURSO_OTRO, texto: t('curso_otro_opcion') }] : [])];
   $('botones-cursos').replaceChildren(...opciones.map((o) => el('button', {
     type: 'button',
     class: 'boton-curso',
     'aria-pressed': String(vista.curso === o.id),
     onclick: () => elegirCurso(o.id),
-    text: o.texto,
-  })));
-  moverIndicador();
-}
-
-// Mueve la pastilla de fondo del selector hasta el curso elegido.
-function moverIndicador() {
-  const activo = document.querySelector('.boton-curso[aria-pressed="true"]');
-  const indicador = $('indicador-curso');
-  if (!activo || !indicador) return;
-  indicador.style.setProperty('--x', `${activo.offsetLeft}px`);
-  indicador.style.setProperty('--ancho', `${activo.offsetWidth}px`);
-  indicador.classList.add('cursos__indicador--listo');
+  }, el('span', { text: o.texto }), el('span', { class: 'boton-curso__n', text: String(cantidad(o.id)) }))));
 }
 
 function elegirCurso(id) {
@@ -101,15 +89,20 @@ function opcion(valor, texto, elegida) {
 function pintarSelectsForm() {
   const previo = $('f-curso').value;
   $('f-curso').replaceChildren(opcion('', t('form_curso_elegir'), !previo),
-    ...datos.cursos.map((c) => opcion(c.id, nombreCurso(datos.cursos, c.id), c.id === previo)));
-  pintarClasesForm();
+    ...datos.cursos.filter((c) => c.abierto !== false).map((c) => opcion(c.id, nombreCurso(datos.cursos, c.id), c.id === previo)),
+    opcion(CURSO_OTRO, t('curso_otro_opcion'), previo === CURSO_OTRO));
+  mostrarOtro();
+  const pais = $('f-pais').value;
+  $('f-pais').replaceChildren(opcion('', t('form_pais_elegir'), !pais),
+    ...paisesOrdenados(datos.paises).map((p) => opcion(p.codigo, p.nombre, p.codigo === pais)));
 }
-function pintarClasesForm() {
-  const clases = clasesDe($('f-curso').value);
-  const previa = $('f-clase').value;
-  $('campo-clase').hidden = !clases;
-  $('f-clase').replaceChildren(opcion('', t('form_clase_ninguna'), !previa),
-    ...(clases || []).filter((c) => c.estado === 'dada').map((c) => opcion(c.id, `${etiquetaClase(c)} · ${temaClase(c)}`, c.id === previa)));
+
+// «Otro»: aparece un campo de texto obligatorio para escribir el curso o evento.
+function mostrarOtro() {
+  const esOtro = $('f-curso').value === CURSO_OTRO;
+  $('campo-otro').hidden = !esOtro;
+  $('f-otro').required = esOtro;
+  if (!esOtro) { $('f-otro').value = ''; $('f-otro').removeAttribute('aria-invalid'); }
 }
 
 function slug(texto) {
@@ -125,18 +118,20 @@ function armarEntrada(evento) {
   evento.preventDefault();
   const curso = $('f-curso').value;
   const cursoDatos = datos.cursos.find((c) => c.id === curso);
-  const clase = clasesDe(curso) ? $('f-clase').value : '';
   const fecha = hoyLocal();
   const id = `${fecha}-${slug($('f-nombre').value)}`;
-  const entrada = { id, curso, cohorte: cursoDatos ? cursoDatos.cohorte_actual : '', fecha };
-  if (clase) entrada.clase_relacionada = clase;
-  entrada.nombre_visible = $('f-nombre').value.trim();
-  if ($('f-rol').value.trim()) entrada.rol_o_pais = $('f-rol').value.trim();
+  const esOtro = curso === CURSO_OTRO;
+  const entrada = { id, curso, cohorte: esOtro ? 'general' : (cursoDatos ? cursoDatos.cohorte_actual || 'general' : ''), fecha };
+  if (esOtro) entrada.curso_otro = limpiarTexto($('f-otro').value);
+  entrada.nombre_visible = limpiarTexto($('f-nombre').value);
+  if (limpiarTexto($('f-rol').value)) entrada.rol = limpiarTexto($('f-rol').value);
+  if ($('f-pais').value) entrada.pais = $('f-pais').value;
   entrada.mensaje = $('f-mensaje').value.trim();
   entrada.consentimiento_publicar = $('f-consentimiento').checked;
 
   let errores = validarTestimonio(entrada, datos.ctx).filter((e) => !e.startsWith('id:') && !e.startsWith('cohorte:'));
-  if (!cursoDatos) errores = [`${t('form_curso')}: ${t('form_curso_elegir')}`, ...errores.filter((e) => !e.startsWith('curso:'))];
+  if (!cursoDatos && !esOtro) errores = [`${t('form_curso')}: ${t('form_curso_elegir')}`, ...errores.filter((e) => !e.startsWith('curso:'))];
+  $('f-otro').setAttribute('aria-invalid', String(errores.some((e) => e.startsWith('curso_otro:'))));
   const caja = $('form-errores');
   if (errores.length) {
     caja.replaceChildren(el('p', { text: t('form_errores') }), el('ul', {}, errores.map((e) => el('li', { text: e }))));
@@ -174,7 +169,6 @@ function abrirDialogo(id, origen) {
   d.showModal();
   if (id === 'dialogo-como' && vista.curso !== 'todos' && !$('f-curso').value) {
     $('f-curso').value = vista.curso;
-    pintarClasesForm();
   }
 }
 function prepararDialogos() {
@@ -217,12 +211,12 @@ async function iniciar() {
   $('pagina-anterior').addEventListener('click', paginaAnterior);
   $('boton-tema').addEventListener('click', () => { aplicarTema(temaActual() === 'oscuro' ? 'claro' : 'oscuro'); pintarTema(); });
   document.querySelectorAll('[data-idioma]').forEach((b) => b.addEventListener('click', async () => { await cargarIdioma(b.dataset.idioma); pintarTodo(); }));
-  $('f-curso').addEventListener('change', pintarClasesForm);
   $('f-mensaje').addEventListener('input', (e) => { $('f-restantes').textContent = String(280 - [...e.target.value].length); });
+  $('f-curso').addEventListener('change', mostrarOtro);
   $('formulario').addEventListener('submit', armarEntrada);
   $('boton-copiar').addEventListener('click', copiar);
   let espera;
-  window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { moverIndicador(); reiniciarPaginas(); pintarMuro(); }, 150); });
+  window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { reiniciarPaginas(); pintarMuro(); }, 150); });
 }
 
 iniciar();

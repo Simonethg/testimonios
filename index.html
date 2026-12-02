@@ -5,20 +5,78 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Muro de gratitud: mensajes de quienes hicieron los cursos de AcademiaQA.">
-  <title>Muro de gratitud · AcademiaQA</title>
-  <link rel="preload" href="assets/fonts/kanit-400.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="description" content="Testimonios de quienes pasaron por los cursos y eventos de AcademiaQA: qué aprendieron y qué se llevan. Mensajes de la comunidad de QA y testing.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fb">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12152e">
+  <title>Muro de gratitud · Testimonios de cursos y eventos | AcademiaQA</title>
+  <!-- seo:inicio (generado por scripts/generar-seo.mjs; no editar a mano) -->
+  <link rel="canonical" href="https://academiaqa.com/testimonios">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AcademiaQA">
+  <meta property="og:title" content="Muro de gratitud · Testimonios de cursos y eventos | AcademiaQA">
+  <meta property="og:description" content="Testimonios de quienes pasaron por los cursos y eventos de AcademiaQA: qué aprendieron y qué se llevan. Mensajes de la comunidad de QA y testing.">
+  <meta property="og:url" content="https://academiaqa.com/testimonios">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://academiaqa.com/testimonios/assets/img/og-testimonios.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Muro de gratitud de AcademiaQA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Muro de gratitud · Testimonios de cursos y eventos | AcademiaQA">
+  <meta name="twitter:description" content="Testimonios de quienes pasaron por los cursos y eventos de AcademiaQA: qué aprendieron y qué se llevan. Mensajes de la comunidad de QA y testing.">
+  <meta name="twitter:image" content="https://academiaqa.com/testimonios/assets/img/og-testimonios.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://academiaqa.com/#organization",
+      "name": "AcademiaQA",
+      "url": "https://academiaqa.com/",
+      "logo": "https://academiaqa.com/wp-content/uploads/2023/09/Logo-academia-qa.png"
+    },
+    {
+      "@type": [
+        "WebPage",
+        "CollectionPage"
+      ],
+      "@id": "https://academiaqa.com/testimonios#pagina",
+      "url": "https://academiaqa.com/testimonios",
+      "name": "Muro de gratitud · Testimonios de cursos y eventos | AcademiaQA",
+      "description": "Testimonios de quienes pasaron por los cursos y eventos de AcademiaQA: qué aprendieron y qué se llevan. Mensajes de la comunidad de QA y testing.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "AcademiaQA",
+        "url": "https://academiaqa.com/"
+      },
+      "about": {
+        "@id": "https://academiaqa.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://academiaqa.com/#organization"
+      }
+    }
+  ]
+}
+  </script>
+  <!-- seo:fin -->
+  <link rel="preload" href="assets/fonts/roboto-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/estilos.css">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/icono-180.png">
   <script src="assets/js/tema-temprano.js"></script>
   <script type="module" src="assets/js/app.js"></script>
 </head>
 <body class="muro">
-  <div class="fondo" aria-hidden="true"></div>
   <a class="saltar" href="#muro-zona" data-i18n="skip">Saltar al muro</a>
 
   <header class="cabecera contenedor">
-    <p class="marca"><span class="marca__logo" aria-hidden="true"></span><span data-i18n="brand">AcademiaQA</span></p>
+    <p class="marca"><img class="logo logo--claro" src="assets/img/logo-academiaqa.png" width="150" height="38" alt="AcademiaQA" data-i18n-alt="brand"><img class="logo logo--oscuro" src="assets/img/logo-academiaqa-oscuro.png" width="150" height="38" alt="AcademiaQA" data-i18n-alt="brand"></p>
     <div class="controles">
       <div class="selector-idioma" role="group" data-i18n-aria="idioma" aria-label="Idioma">
         <button type="button" class="boton-chico" data-idioma="es" lang="es">ES</button>
@@ -30,36 +88,38 @@
 
   <main id="contenido" class="contenedor principal">
     <section class="portada" aria-labelledby="titulo">
-      <h1 id="titulo" class="titulo"><span data-i18n="titulo_antes">Muro de </span><span class="resaltado" data-i18n="titulo_resaltado">gratitud</span><span data-i18n="titulo_despues"></span></h1>
-      <p class="bajada" data-i18n="bajada"></p>
-      <div class="acciones">
-        <div class="cursos" role="group" data-i18n-aria="cursos" aria-label="Elegí un curso">
-          <span class="cursos__indicador" id="indicador-curso" aria-hidden="true"></span>
-          <div id="botones-cursos" class="cursos__botones"></div>
-        </div>
-        <button type="button" class="boton boton--grande" data-abrir="dialogo-como">
-          <svg class="boton__icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2"/></svg>
-          <span data-i18n="cta_dejar">Dejar mi mensaje</span>
-        </button>
+      <div class="portada__texto">
+        <h1 id="titulo" class="titulo" data-i18n="titulo">Muro de gratitud</h1>
+        <p class="bajada" data-i18n="bajada"></p>
       </div>
+      <button type="button" class="boton boton--grande" data-abrir="dialogo-como">
+        <svg class="boton__icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2"/></svg>
+        <span data-i18n="cta_dejar">Dejar mi mensaje</span>
+      </button>
     </section>
 
     <section id="muro-zona" class="muro-zona" aria-labelledby="titulo-muro" tabindex="-1">
-      <h2 id="titulo-muro" class="conteo"><span id="conteo"></span></h2>
+      <div class="barra">
+        <div class="cursos" role="group" data-i18n-aria="cursos" aria-label="Elegí un curso">
+          <div id="botones-cursos" class="cursos__botones"></div>
+        </div>
+        <h2 id="titulo-muro" class="conteo"><span id="conteo"></span></h2>
+      </div>
       <div id="muro" class="muro-grilla">
         <ul id="mensajes" class="tarjetas"></ul>
         <div id="vacio" class="vacio" hidden>
-          <img class="vacio__ilustracion" src="assets/img/muro-vacio.svg" width="260" height="170" alt="">
+          <span class="vacio__icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
           <p class="vacio__titulo" data-i18n="vacio_titulo"></p>
           <p id="vacio-texto" class="vacio__texto"></p>
         </div>
       </div>
       <nav id="paginacion" class="paginacion" data-i18n-aria="paginacion" aria-label="Paginación del muro" hidden>
-        <button type="button" class="boton-chico boton-icono" id="pagina-anterior"><span aria-hidden="true">←</span><span class="visualmente-oculto" data-i18n="anterior">Anterior</span></button>
+        <button type="button" class="boton-chico boton-icono" id="pagina-anterior"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visualmente-oculto" data-i18n="anterior">Anterior</span></button>
         <p id="pagina-texto" class="paginacion__texto" aria-live="polite"></p>
-        <button type="button" class="boton-chico boton-icono" id="pagina-siguiente"><span aria-hidden="true">→</span><span class="visualmente-oculto" data-i18n="siguiente">Siguiente</span></button>
+        <button type="button" class="boton-chico boton-icono" id="pagina-siguiente"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visualmente-oculto" data-i18n="siguiente">Siguiente</span></button>
       </nav>
     </section>
+    <!-- seo-lista:inicio --><!-- seo-lista:fin -->
   </main>
 
   <footer class="pie contenedor">
@@ -85,24 +145,27 @@
       <h3 id="titulo-form" data-i18n="form_titulo">Armá tu archivo</h3>
       <p class="ayuda" data-i18n="form_ayuda"></p>
       <div id="form-errores" class="form-errores" role="alert" tabindex="-1" hidden></div>
-      <div class="campo-doble">
-        <div class="campo">
-          <label for="f-curso" data-i18n="form_curso"></label>
-          <select id="f-curso" name="curso" required></select>
-        </div>
-        <div class="campo" id="campo-clase" hidden>
-          <label for="f-clase" data-i18n="form_clase"></label>
-          <select id="f-clase" name="clase"></select>
-        </div>
+      <div class="campo">
+        <label for="f-curso" data-i18n="form_curso"></label>
+        <select id="f-curso" name="curso" required></select>
+      </div>
+      <div class="campo" id="campo-otro" hidden>
+        <label for="f-otro" data-i18n="form_otro"></label>
+        <input id="f-otro" name="curso_otro" type="text" maxlength="60" autocomplete="off" aria-describedby="f-otro-ayuda">
+        <p id="f-otro-ayuda" class="ayuda" data-i18n="form_otro_ayuda"></p>
+      </div>
+      <div class="campo">
+        <label for="f-nombre" data-i18n="form_nombre"></label>
+        <input id="f-nombre" name="nombre" type="text" maxlength="40" autocomplete="nickname" required>
       </div>
       <div class="campo-doble">
         <div class="campo">
-          <label for="f-nombre" data-i18n="form_nombre"></label>
-          <input id="f-nombre" name="nombre" type="text" maxlength="40" autocomplete="nickname" required>
+          <label for="f-rol" data-i18n="form_rol"></label>
+          <input id="f-rol" name="rol" type="text" maxlength="40" autocomplete="organization-title">
         </div>
         <div class="campo">
-          <label for="f-rol" data-i18n="form_rol"></label>
-          <input id="f-rol" name="rol" type="text" maxlength="40" autocomplete="off">
+          <label for="f-pais" data-i18n="form_pais"></label>
+          <select id="f-pais" name="pais" autocomplete="country"></select>
         </div>
       </div>
       <div class="campo">

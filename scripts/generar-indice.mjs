@@ -3,6 +3,7 @@
 // Lo corre la acción de GitHub Pages en cada cambio de main, y a mano: npm run generar
 import { writeFile } from 'node:fs/promises';
 import { contexto, leerTestimonios, raiz } from './datos.mjs';
+import { generarSeo } from './generar-seo.mjs';
 
 const { entradas, problemas } = await leerTestimonios(await contexto());
 if (problemas.length) {
@@ -11,3 +12,5 @@ if (problemas.length) {
 }
 await writeFile(new URL('data/testimonios.json', raiz), `${JSON.stringify(entradas, null, 2)}\n`);
 console.log(`✓ data/testimonios.json generado con ${entradas.length} mensaje(s)`);
+// Después del índice, los datos para buscadores e IA (canonical, Open Graph, JSON-LD) en index.html.
+await generarSeo();

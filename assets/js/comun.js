@@ -1,4 +1,4 @@
-import { publicables } from './validar.js';
+import { publicables, CURSO_OTRO } from './validar.js';
 
 const IDIOMAS = ['es', 'en'];
 const params = new URLSearchParams(window.location.search);
@@ -59,30 +59,42 @@ export function formatearFecha(iso, opciones = { day: 'numeric', month: 'short' 
 }
 
 
-/** Carga cursos, clases de los cursos que las tienen y mensajes publicados. */
+/** Carga cursos o eventos (data/cursos.json), países y mensajes publicados. */
 export async function cargarDatos() {
-  const [cursos, reales] = await Promise.all([leerJSON('data/cursos.json'), leerJSON('data/testimonios.json')]);
-  const clasesPorCurso = {};
-  await Promise.all(cursos.filter((c) => c.clases).map(async (c) => {
-    clasesPorCurso[c.id] = await leerJSON(c.clases);
-  }));
+  const [cursos, paises, reales] = await Promise.all([
+    leerJSON('data/cursos.json'), leerJSON('data/paises.json'), leerJSON('data/testimonios.json'),
+  ]);
   const lista = Array.isArray(reales) ? reales : [];
-  const ctx = {
-    cursos: cursos.map((c) => c.id),
-    clases: Object.fromEntries(Object.entries(clasesPorCurso).map(([k, v]) => [k, v.clases.map((x) => x.id)])),
-  };
+  const ctx = { cursos: cursos.map((c) => c.id), paises };
   const mensajes = publicables(lista, ctx).sort((a, b) => b.fecha.localeCompare(a.fecha));
-  return { cursos, clasesPorCurso, mensajes, ctx };
+  return { cursos, paises, mensajes, ctx };
+}
+
+/** Nombre del país en el idioma de la página (ISO 3166-1 → texto), con el código como último recurso. */
+export function nombrePais(codigo) {
+  try { return new Intl.DisplayNames(estado.idioma, { type: 'region' }).of(codigo) || codigo; } catch { return codigo; }
+}
+/** Países ordenados alfabéticamente según el idioma de la página. */
+export function paisesOrdenados(codigos) {
+  const col = new Intl.Collator(estado.idioma);
+  return codigos.map((codigo) => ({ codigo, nombre: nombrePais(codigo) })).sort((a, b) => col.compare(a.nombre, b.nombre));
+}
+
+/** Color (0 a 3) del curso o evento: el que indica data/cursos.json o, si no, según su posición. */
+export function tonoDe(cursos, id) {
+  if (id === CURSO_OTRO) return 3;
+  const i = cursos.findIndex((c) => c.id === id);
+  const c = cursos[i];
+  return c && Number.isInteger(c.tono) && c.tono >= 0 && c.tono <= 3 ? c.tono : Math.max(0, i) % 4;
 }
 
 export function nombreCurso(cursos, id, corto = false) {
+  if (id === CURSO_OTRO) return t('curso_otro_opcion');
   const c = cursos.find((x) => x.id === id);
   if (!c) return id;
   const n = corto && c.nombre_corto ? c.nombre_corto : c.nombre;
   return n[estado.idioma] || n.es;
 }
-
-export const etiquetaClase = (c) => (c.numero === 0 ? t('bienvenida') : `${t('clase')} ${c.numero}`);
 
 // Crea elementos sin innerHTML: todo el texto de los alumnos va por textContent.
 export function el(etiqueta, props = {}, ...hijos) {
@@ -98,25 +110,30 @@ export function el(etiqueta, props = {}, ...hijos) {
   return nodo;
 }
 
-/** Tarjeta de un mensaje, con el tono de color de su curso. */
-export function tarjetaMensaje(m, { cursos, clasesPorCurso }, indice = 0) {
-  const datosClases = clasesPorCurso && clasesPorCurso[m.curso];
-  const clase = m.clase_relacionada && datosClases ? datosClases.clases.find((c) => c.id === m.clase_relacionada) : null;
-  const meta = [nombreCurso(cursos, m.curso, true)];
-  if (clase) meta.push(etiquetaClase(clase));
-  meta.push(formatearFecha(m.fecha, { day: 'numeric', month: 'short', year: 'numeric' }));
-  const tono = Math.max(0, cursos.findIndex((c) => c.id === m.curso)) % 4;
+const ICONO_OK = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/** Tarjeta de un mensaje: autor, estado «Aprobado» (pasó la revisión del PR), texto y etiquetas de curso o evento y fecha. */
+export function tarjetaMensaje(m, { cursos }, indice = 0) {
+  const tono = tonoDe(cursos, m.curso);
+  // Formato nuevo: rol + país (ISO). Los archivos viejos traen rol_o_pais en un solo texto.
+  const subtitulo = [m.rol, m.pais ? nombrePais(m.pais) : null].filter(Boolean).join(' · ') || m.rol_o_pais || '';
   const inicial = [...m.nombre_visible.trim()][0] || '·';
+  const aprobado = el('span', { class: 'estado-aprobado' });
+  aprobado.insertAdjacentHTML('afterbegin', ICONO_OK); // SVG fijo del código, sin datos de alumnos
+  aprobado.append(t('aprobado'));
   const li = el('li', { class: 'tarjeta', 'data-tono': String(tono) },
-    el('blockquote', { class: 'tarjeta__mensaje' }, el('p', { text: m.mensaje })),
-    el('div', { class: 'tarjeta__pie' },
+    el('div', { class: 'tarjeta__cab' },
       el('span', { class: 'tarjeta__avatar', 'aria-hidden': 'true', text: inicial.toUpperCase() }),
       el('div', { class: 'tarjeta__autor' },
-        el('p', { class: 'tarjeta__nombre' },
-          el('span', { text: m.nombre_visible }),
-          m.rol_o_pais ? el('span', { class: 'tarjeta__rol', text: ` · ${m.rol_o_pais}` }) : null),
-        el('p', { class: 'tarjeta__meta', text: meta.join(' · ') }))));
-  // Variables de animación por CSSOM (permitido por la CSP, a diferencia de style="...").
+        el('p', { class: 'tarjeta__nombre', text: m.nombre_visible }),
+        subtitulo ? el('p', { class: 'tarjeta__rol', text: subtitulo }) : null),
+      aprobado),
+    el('blockquote', { class: 'tarjeta__mensaje' }, el('p', { text: m.mensaje })),
+    el('ul', { class: 'tarjeta__etiquetas', 'aria-label': t('etiquetas') },
+      el('li', { class: 'etiqueta etiqueta--curso', text: m.curso === CURSO_OTRO ? m.curso_otro : nombreCurso(cursos, m.curso, true) }),
+      el('li', { class: 'tarjeta__fecha' },
+        el('time', { datetime: m.fecha, text: formatearFecha(m.fecha, { day: '2-digit', month: '2-digit', year: 'numeric' }) }))));
+  // Variable de animación por CSSOM (permitido por la CSP, a diferencia de style="...").
   li.style.setProperty('--orden', String(indice));
   return li;
 }

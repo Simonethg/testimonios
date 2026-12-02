@@ -1,12 +1,13 @@
 {
-  "name": "testimonios-academiaqa",
+  "name": "testimonios",
   "private": true,
   "type": "module",
-  "description": "Muro de gratitud de los cursos de AcademiaQA, con mensajes moderados por Pull Request.",
+  "description": "Muro de gratitud con testimonios de los cursos y eventos de AcademiaQA, con mensajes moderados por Pull Request.",
   "scripts": {
     "validar": "node scripts/validar-testimonios.mjs",
     "generar": "node scripts/generar-indice.mjs",
-    "test": "node --test scripts/validar.test.mjs"
+    "seo": "node scripts/generar-seo.mjs",
+    "test": "node --test scripts/validar.test.mjs scripts/seo.test.mjs"
   },
   "license": "MIT"
 }

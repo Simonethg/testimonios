@@ -5,14 +5,11 @@ import { validarTestimonio, validarRuta } from '../assets/js/validar.js';
 export const raiz = new URL('../', import.meta.url);
 export const leerJSON = async (ruta) => JSON.parse(await readFile(new URL(ruta, raiz), 'utf8'));
 
-/** Cursos válidos y clases por curso, desde data/cursos.json. */
+/** Cursos o eventos válidos (data/cursos.json) y países (data/paises.json). */
 export async function contexto() {
   const cursos = await leerJSON('data/cursos.json');
-  const clases = {};
-  for (const c of cursos) {
-    if (c.clases) clases[c.id] = (await leerJSON(c.clases)).clases.map((x) => x.id);
-  }
-  return { cursos: cursos.map((c) => c.id), clases, hoy: new Date().toISOString().slice(0, 10) };
+  const paises = await leerJSON('data/paises.json');
+  return { cursos: cursos.map((c) => c.id), paises, hoy: new Date().toISOString().slice(0, 10) };
 }
 
 /** Lista todas las rutas de data/testimonios/<curso>/*.json (ignora los archivos ocultos). */
