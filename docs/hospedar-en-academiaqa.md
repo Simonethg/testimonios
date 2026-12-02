@@ -42,9 +42,9 @@ Antes de crear la carpeta, hay que comprobar que la ruta está libre: `https://d
 Los mensajes entran por Pull Request. En cada push a `main`, dos acciones de GitHub corren solas:
 
 1. **Publicar en GitHub Pages** actualiza `https://simonethg.github.io/testimonios/` (tema AcademiaQA).
-2. **Publicar ramas de Hostinger** arma las dos copias y actualiza por la fuerza las ramas `hostinger` y `hostinger-simonethg`, solo con `GITHUB_TOKEN` (`contents: write`).
+2. **Publicar ramas de Hostinger** arma las dos copias y suma un commit en las ramas `hostinger` y `hostinger-simonethg` (sin reescribir la historia, para que Hostinger pueda hacer pull), solo con `GITHUB_TOKEN` (`contents: write`).
 
-Eso deja las ramas al día. Para que `academiaqa.com/testimonios` y `simonethg.com/testimonios` se actualicen solas también, hace falta un webhook de despliegue automático de Hostinger. El conector de Hostinger que usamos no expone ese webhook ni un «Get/Update Git auto-deployment settings» usable: el despliegue con `hosting_git_deploy-website-repository` es un pull a pedido. Si más adelante Hostinger da una URL de webhook (en hPanel, Git → auto-deploy), hay que guardarla como secret del repo, **nunca en el código**:
+Eso deja las ramas al día. Para que `academiaqa.com/testimonios` y `simonethg.com/testimonios` se actualicen solas, la acción llama (si existen) a los webhooks de auto-despliegue que Hostinger lista junto a cada repositorio en `hosting_git_list-website-repositories`. Esas URL se guardan como secrets del repo, **nunca en el código**:
 
 - `HOSTINGER_DEPLOY_WEBHOOK_ACADEMIAQA`
 - `HOSTINGER_DEPLOY_WEBHOOK_SIMONETHG`

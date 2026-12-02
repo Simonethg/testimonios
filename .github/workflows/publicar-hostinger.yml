@@ -40,16 +40,27 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           publicar_rama() {
             local sitio="$1" rama="$2" origen="$3"
             local tmp
             tmp="$(mktemp -d)"
+            if git ls-remote --exit-code --heads "${REMOTE}" "${rama}" >/dev/null; then
+              git clone --depth=1 --branch "${rama}" --single-branch "${REMOTE}" "${tmp}"
+              find "${tmp}" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+            else
+              git init "${tmp}"
+              git -C "${tmp}" checkout --orphan "${rama}"
+              git -C "${tmp}" remote add origin "${REMOTE}"
+            fi
             cp -a "${origen}/." "${tmp}/"
-            git -C "${tmp}" init
-            git -C "${tmp}" checkout --orphan "${rama}"
             git -C "${tmp}" add -A
-            git -C "${tmp}" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Sitio estático (${sitio}) desde ${GITHUB_SHA}"
-            git -C "${tmp}" push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${rama}"
+            if git -C "${tmp}" diff --cached --quiet; then
+              echo "Sin cambios en ${rama}."
+            else
+              git -C "${tmp}" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Sitio estático (${sitio}) desde ${GITHUB_SHA}"
+              git -C "${tmp}" push origin "HEAD:${rama}"
+            fi
             rm -rf "${tmp}"
           }
           publicar_rama academiaqa hostinger _sitio-academiaqa
