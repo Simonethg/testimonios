@@ -1,0 +1,6 @@
+# Bloquea el acceso web a la carpeta .git y a archivos ocultos
+RedirectMatch 404 /\.git
+<FilesMatch "^\.(?!well-known)">
+  Require all denied
+</FilesMatch>
+Options -Indexes

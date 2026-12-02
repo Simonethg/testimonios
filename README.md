@@ -1,6 +1,6 @@
 # Muro de gratitud · Testimonios de AcademiaQA
 
-**Muro:** https://simonethg.github.io/testimonios/ · **Casa definitiva:** https://academiaqa.com/testimonios · **Guía para dejar tu mensaje:** [CONTRIBUTING.md](CONTRIBUTING.md)
+**Muro:** https://academiaqa.com/testimonios · también en https://simonethg.com/testimonios · **Vista en GitHub Pages:** https://simonethg.github.io/testimonios/ · **Guía para dejar tu mensaje:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
 Los mensajes de quienes vieron cursos y capacitaciones con SimonethG (Simoneth Gomez) en AcademiaQA (@SimonethG · @academia_qa). Sirve para cualquier curso o evento: se suman desde `data/cursos.json`, sin tocar código, y quien no encuentra el suyo elige «Otro» y lo escribe.
 
@@ -15,7 +15,7 @@ Inspirado en la idea de [Proof of Gratitude](https://github.com/mariaelisaaraya/
 
 Solo por **Pull Request**, con **un archivo por persona** para que no haya choques. La guía para alumnos está en [CONTRIBUTING.md](CONTRIBUTING.md).
 
-1. La persona toca «Dejar mi mensaje», elige su curso o evento (o «Otro», y escribe cuál), completa nombre, rol actual y país (opcionales) y el formulario le arma el archivo `data/testimonios/<curso>/<AAAA-MM-DD>-<nombre>.json`. El botón «Crear mi archivo en GitHub» abre el editor de GitHub con el archivo ya completado.
+1. La persona toca «Dejar mi mensaje», elige su curso o evento (o «Otro», y escribe cuál), completa nombre, rol actual y país y el formulario le arma el archivo `data/testimonios/<curso>/<AAAA-MM-DD>-<nombre>.json`. El botón «Preparar mi Pull Request» arma el archivo; «Dejar mi mensaje en GitHub» abre el editor de GitHub con el archivo ya completado.
 2. Abre el Pull Request con la plantilla, que incluye la casilla de consentimiento.
 3. La acción **Validar testimonios** (`.github/workflows/validar-testimonios.yml`) revisa cada archivo: campos, largos, que el curso esté en `data/cursos.json` (o sea «otro», con su `curso_otro`), que el país sea un código ISO válido, que la carpeta, la fecha y el id coincidan con el nombre, y que no haya email, teléfono, links ni HTML. Si el PR viene de un fork, solo puede **agregar** archivos dentro de `data/testimonios/<curso>/`.
 4. Simoneth revisa el texto y lo une. **Unido = aprobado.**
@@ -56,17 +56,18 @@ index.html                     Muro (una pantalla) con las ventanas «Dejar mi m
 embed.html                     Widget para insertar en otros sitios (no se indexa)
 data/cursos.json               Cursos y eventos habilitados (el selector sale de acá)
 data/paises.json               Códigos ISO 3166-1 de los países del formulario (los nombres salen del navegador, en español o inglés)
-data/sitio.json                URL canónica, título y descripción para SEO
+data/sitio.json                URL canónica, título y descripción para SEO (tema AcademiaQA)
+data/sitios/                   Variantes de tema (academiaqa y simonethg); las dos copias comparten la misma canónica
 data/testimonios/<curso>/      Un archivo por mensaje (lo que suman los alumnos)
 data/testimonios.json          Índice público generado con npm run generar (no se edita a mano)
 assets/js/validar.js           Reglas compartidas por el muro, el widget y las acciones de GitHub
 assets/js/                     Resto del código (sin dependencias ni librerías externas)
-assets/css/estilos.css         Estilos (modo claro y oscuro, colores de AcademiaQA)
-assets/fonts/                  Roboto y Roboto Slab autoalojadas (licencias en la misma carpeta)
-assets/img/                    Logo de AcademiaQA (claro y oscuro), iconos e imagen para redes
+assets/css/estilos.css         Estilos (modo claro y oscuro; tema AcademiaQA o SimonethG según el sitio)
+assets/fonts/                  Roboto, Roboto Slab, Baloo 2, Jura y Caveat autoalojadas (licencias en la misma carpeta)
+assets/img/                    Logos de AcademiaQA y de SimonethG, personaje, iconos e imagen para redes
 i18n/es.json, i18n/en.json     Textos en español e inglés
-docs/                          Cómo hospedarlo en academiaqa.com/testimonios y cómo renombrar el repo
-scripts/                       Validador, generadores del índice y del SEO, y tests (Node 22, sin dependencias)
+docs/                          Cómo hospedarlo en academiaqa.com y simonethg.com, y cómo renombrar el repo
+scripts/                       Validador, generadores del índice y del SEO, armado por sitio, y tests (Node 22, sin dependencias)
 ```
 
 ## Formato de cada mensaje
@@ -85,9 +86,9 @@ scripts/                       Validador, generadores del índice y del SEO, y t
 }
 ```
 
-- `rol` (texto libre, hasta 40 caracteres) y `pais` (código ISO de 2 letras, por ejemplo `AR`) son opcionales. El muro escribe el nombre del país en el idioma de la página.
+- `rol` (texto libre, hasta 40 caracteres) y `pais` (código ISO de 2 letras, por ejemplo `AR`) son obligatorios en los mensajes nuevos. El muro escribe el nombre del país en el idioma de la página.
 - Con `"curso": "otro"` hay que agregar `"curso_otro": "Nombre escrito por la persona"`.
-- Los archivos viejos con `rol_o_pais` y `clase_relacionada` siguen siendo válidos (la clase ya no se muestra ni se pide).
+- Los archivos viejos con `rol_o_pais` y `clase_relacionada`, o sin `rol` o `pais`, siguen siendo válidos (la clase ya no se muestra ni se pide).
 - No hay campos de email ni de teléfono, y la validación rechaza cualquier campo que no esté en esta lista.
 
 ## Correrlo en tu computadora
@@ -110,9 +111,9 @@ El repo público es [`Simonethg/testimonios`](https://github.com/Simonethg/testi
 
 Conviene activar en **Settings → Branches** la regla de `main` que pide el check «Validar testimonios» en verde antes de unir.
 
-### academiaqa.com/testimonios (WordPress en Hostinger)
+### academiaqa.com/testimonios y simonethg.com/testimonios (Hostinger)
 
-El sitio es estático y usa rutas relativas, así que funciona dentro de cualquier carpeta. Copiando el contenido de `_sitio/` (lo que arma la acción de Pages) a `public_html/testimonios/`, Apache sirve esa carpeta antes que WordPress. No hace falta tocar el DNS ni el CDN. No crees en WordPress una página con el slug `testimonios`, porque la carpeta real la taparía. Pasos completos en [`docs/hospedar-en-academiaqa.md`](docs/hospedar-en-academiaqa.md).
+El mismo repo se publica en las dos URL, con el mismo contenido y la misma canónica (`https://academiaqa.com/testimonios`). Cambia el tema: AcademiaQA en academiaqa.com y la marca personal de SimonethG (con el logo de AcademiaQA al lado) en simonethg.com. Se arma con `npm run armar -- --sitio=academiaqa` o `--sitio=simonethg` y se sube a `public_html/testimonios/` de cada sitio, sin tocar el DNS, el CDN ni WordPress. No crees una página con el slug `testimonios`, porque la carpeta real la taparía. Pasos completos en [`docs/hospedar-en-academiaqa.md`](docs/hospedar-en-academiaqa.md).
 
 ## Buscadores y asistentes de IA
 
@@ -193,7 +194,7 @@ Aunque los datos ya pasaron la validación, el sitio que los muestre tiene que u
 
 ## Privacidad
 
-Solo se publica lo que la persona escribe: su nombre visible, su rol actual y su país (si los agrega) y su mensaje. No se piden emails ni teléfonos, y la validación rechaza los mensajes que los incluyan. No hay anuncios, analítica ni rastreadores: la página no hace pedidos a ningún otro sitio. Para quitar un mensaje, alcanza con un Pull Request que borre su archivo.
+Solo se publica lo que la persona escribe: su nombre visible, su rol actual, su país y su mensaje. No se piden emails ni teléfonos, y la validación rechaza los mensajes que los incluyan. No hay anuncios, analítica ni rastreadores: la página no hace pedidos a ningún otro sitio. Para quitar un mensaje, alcanza con un Pull Request que borre su archivo.
 
 ## Calidad
 
@@ -206,5 +207,5 @@ Solo se publica lo que la persona escribe: su nombre visible, su rol actual y su
 
 - **Código:** MIT (`LICENSE`).
 - **Textos y mensajes:** Creative Commons Atribución 4.0 Internacional, CC BY 4.0 (`LICENSE-CONTENT`). Quien suma su mensaje acepta publicarlo bajo esa licencia. Para reutilizar un mensaje en otro sitio, cita su nombre visible y el muro.
-- **Fuentes:** Roboto (SIL Open Font License 1.1, `assets/fonts/OFL-Roboto.txt`) y Roboto Slab (Apache 2.0, `assets/fonts/LICENSE-Apache-2.0-Roboto-Slab.txt`).
-- **Marca:** el nombre y el logo de AcademiaQA (`assets/img/logo-academiaqa*.png`, iconos e imagen para redes) son de AcademiaQA y no están cubiertos por la licencia MIT.
+- **Fuentes:** Roboto (SIL Open Font License 1.1, `assets/fonts/OFL-Roboto.txt`), Roboto Slab (Apache 2.0, `assets/fonts/LICENSE-Apache-2.0-Roboto-Slab.txt`), y Baloo 2, Jura y Caveat (SIL Open Font License 1.1, `assets/fonts/OFL-Baloo2.txt`, `OFL-Jura.txt` y `OFL-Caveat.txt`).
+- **Marca:** el nombre y el logo de AcademiaQA (`assets/img/logo-academiaqa*.png`, iconos e imagen para redes) son de AcademiaQA. El nombre, el logo, el personaje y los iconos de SimonethG son de Simoneth Gomez. Ni unos ni otros están cubiertos por la licencia MIT.

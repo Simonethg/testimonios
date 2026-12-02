@@ -6,7 +6,7 @@ De paso, practicas algo que en QA se usa todos los días: proponer un cambio, pa
 
 ## 1. Arma tu archivo
 
-Lo más fácil es tocar «Dejar mi mensaje» en el muro: eliges tu curso o evento, completas el formulario y te da el nombre del archivo y su contenido. El formulario no envía nada. El botón «Crear mi archivo en GitHub» abre GitHub con el archivo nuevo ya completado.
+Lo más fácil es tocar «Dejar mi mensaje» en el muro: eliges tu curso o evento, completas el formulario (todos los campos son obligatorios) y tocas «Preparar mi Pull Request». El formulario no envía nada: te da el nombre del archivo y su contenido. El botón «Dejar mi mensaje en GitHub» abre GitHub con el archivo nuevo ya completado. En GitHub, escribe un título corto como «Agrego mi mensaje al muro», deja marcada la opción «Create a new branch» y toca «Propose changes».
 
 Si tu curso o evento no está en la lista, elige **Otro** y escribe cuál es en el campo que aparece (obligatorio, de 3 a 60 caracteres, sin links).
 
@@ -40,8 +40,8 @@ Por ejemplo, `data/testimonios/testingai-vivo/2026-12-02-ana.json`, con este con
 | `cohorte` | Sí | La cohorte del curso (por ejemplo `2026-10`, o `asincronica`). Con `otro`, usa `general`. |
 | `fecha` | Sí | La fecha de hoy, en formato `AAAA-MM-DD`. Tiene que coincidir con el comienzo del nombre del archivo. |
 | `nombre_visible` | Sí | Cómo quieres aparecer: tu nombre, tu nombre y la inicial del apellido o un apodo. Hasta 40 caracteres. |
-| `rol` | No | Tu rol actual, en texto libre. Hasta 40 caracteres. |
-| `pais` | No | Tu país, con su código de 2 letras en mayúscula (ISO 3166-1), por ejemplo `AR`, `MX` o `ES`. La lista está en `data/paises.json`. |
+| `rol` | Sí (en mensajes nuevos) | Tu rol actual, en texto libre. Hasta 40 caracteres. Los archivos viejos sin este campo siguen siendo válidos. |
+| `pais` | Sí (en mensajes nuevos) | Tu país, con su código de 2 letras en mayúscula (ISO 3166-1), por ejemplo `AR`, `MX` o `ES`. La lista está en `data/paises.json`. Los archivos viejos sin este campo siguen siendo válidos. |
 | `mensaje` | Sí | Entre 10 y 280 caracteres. Sin email, teléfono, links ni los signos `<` y `>`. |
 | `consentimiento_publicar` | Sí | Tiene que ser `true`: aceptas que tu mensaje se publique bajo la licencia CC BY 4.0. Sin eso, no se publica. |
 

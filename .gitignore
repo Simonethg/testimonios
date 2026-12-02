@@ -13,3 +13,4 @@ node_modules/
 *.mp3
 *.zip
 _sitio/
+_sitio-*/

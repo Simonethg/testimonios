@@ -64,6 +64,15 @@ export function validarTestimonio(t, ctx = {}) {
   for (const campo of OBLIGATORIOS) {
     if (!(campo in t)) errores.push(`${campo}: falta el campo`);
   }
+  // Formato nuevo: rol y país son obligatorios. Los archivos viejos con
+  // rol_o_pais o clase_relacionada siguen siendo válidos sin esos campos.
+  const formatoViejo = 'rol_o_pais' in t || 'clase_relacionada' in t
+    || (!('rol' in t) && !('pais' in t));
+  if (!formatoViejo) {
+    for (const campo of ['rol', 'pais']) {
+      if (!(campo in t)) errores.push(`${campo}: falta el campo`);
+    }
+  }
 
   if ('id' in t && (typeof t.id !== 'string' || !RE_ID.test(t.id) || t.id.length > 60)) {
     errores.push('id: solo minúsculas, números y guiones (máximo 60)');

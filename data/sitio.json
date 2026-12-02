@@ -6,5 +6,13 @@
   "imagen_og": "assets/img/og-testimonios.png",
   "titulo": "Muro de gratitud · Testimonios de cursos y capacitaciones con SimonethG | AcademiaQA",
   "descripcion": "Mensajes de quienes vieron cursos y capacitaciones con SimonethG en AcademiaQA: qué aprendieron y qué se llevan de cada experiencia.",
-  "idioma": "es"
+  "idioma": "es",
+  "id": "academiaqa",
+  "url_publica": "https://academiaqa.com/testimonios",
+  "theme_color_claro": "#f4f6fb",
+  "theme_color_oscuro": "#12152e",
+  "favicon": "assets/img/favicon-32.png",
+  "favicon_32": "assets/img/favicon-32.png",
+  "icono_180": "assets/img/icono-180.png",
+  "fuente_preload": "assets/fonts/roboto-400.woff2"
 }

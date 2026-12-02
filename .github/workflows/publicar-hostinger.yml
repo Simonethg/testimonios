@@ -1,0 +1,73 @@
+name: Publicar ramas de Hostinger
+
+# Arma las copias estáticas (AcademiaQA y SimonethG) y actualiza por la fuerza
+# las ramas hostinger y hostinger-simonethg. GitHub Pages sigue en publicar-pages.yml.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger-branches
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Validar, generar e índice
+        run: |
+          npm test
+          npm run validar
+          npm run generar
+      - name: Armar las dos copias
+        run: |
+          npm run armar -- --sitio=academiaqa --salida=_sitio-academiaqa
+          npm run armar -- --sitio=simonethg --salida=_sitio-simonethg
+      - name: Actualizar ramas hostinger y hostinger-simonethg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          publicar_rama() {
+            local sitio="$1" rama="$2" origen="$3"
+            local tmp
+            tmp="$(mktemp -d)"
+            cp -a "${origen}/." "${tmp}/"
+            git -C "${tmp}" init
+            git -C "${tmp}" checkout --orphan "${rama}"
+            git -C "${tmp}" add -A
+            git -C "${tmp}" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Sitio estático (${sitio}) desde ${GITHUB_SHA}"
+            git -C "${tmp}" push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${rama}"
+            rm -rf "${tmp}"
+          }
+          publicar_rama academiaqa hostinger _sitio-academiaqa
+          publicar_rama simonethg hostinger-simonethg _sitio-simonethg
+      - name: Avisar a Hostinger si hay webhook
+        env:
+          HOOK_AQA: ${{ secrets.HOSTINGER_DEPLOY_WEBHOOK_ACADEMIAQA }}
+          HOOK_SG: ${{ secrets.HOSTINGER_DEPLOY_WEBHOOK_SIMONETHG }}
+        run: |
+          set -euo pipefail
+          avisar() {
+            local nombre="$1" url="$2"
+            if [ -n "${url}" ]; then
+              curl -fsS -X POST "${url}" >/dev/null
+              echo "Hostinger recibió el aviso de ${nombre}."
+            else
+              echo "No hay secret de webhook para ${nombre}. La rama se actualizó; hay que redesplegar en Hostinger o cargar el secret."
+            fi
+          }
+          avisar academiaqa.com "${HOOK_AQA}"
+          avisar simonethg.com "${HOOK_SG}"

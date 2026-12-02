@@ -43,6 +43,18 @@ test('rol: texto libre de hasta 40; 41 no pasa; sin links ni email', () => {
   assert.equal(validarTestimonio({ ...base(), rol: 'a'.repeat(LIMITES.rolMax + 1) }, ctx).length, 1);
   assert.ok(validarTestimonio({ ...base(), rol: 'qa@mail.com' }, ctx).length);
 });
+
+test('rol y país son obligatorios en el formato nuevo', () => {
+  const { rol, ...sinRol } = base();
+  const { pais, ...sinPais } = base();
+  assert.ok(validarTestimonio(sinRol, ctx).some((e) => e.startsWith('rol:')), 'falta rol');
+  assert.ok(validarTestimonio(sinPais, ctx).some((e) => e.startsWith('pais:')), 'falta pais');
+  assert.ok(validarTestimonio({ ...base(), rol: '' }, ctx).length, 'rol vacío');
+});
+test('archivo viejo sin rol ni país sigue siendo válido', () => {
+  const { rol, pais, ...resto } = base();
+  assert.deepEqual(validarTestimonio(resto, ctx), []);
+});
 test('formato viejo (rol_o_pais y clase_relacionada) sigue siendo válido', () => {
   const { rol, pais, ...resto } = base();
   assert.deepEqual(validarTestimonio({ ...resto, rol_o_pais: 'QA · Argentina', clase_relacionada: 'clase-08' }, ctx), []);

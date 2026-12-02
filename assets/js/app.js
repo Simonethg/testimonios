@@ -102,6 +102,7 @@ function mostrarOtro() {
   const esOtro = $('f-curso').value === CURSO_OTRO;
   $('campo-otro').hidden = !esOtro;
   $('f-otro').required = esOtro;
+  $('f-otro').setAttribute('aria-required', String(esOtro));
   if (!esOtro) { $('f-otro').value = ''; $('f-otro').removeAttribute('aria-invalid'); }
 }
 
@@ -124,17 +125,54 @@ function armarEntrada(evento) {
   const entrada = { id, curso, cohorte: esOtro ? 'general' : (cursoDatos ? cursoDatos.cohorte_actual || 'general' : ''), fecha };
   if (esOtro) entrada.curso_otro = limpiarTexto($('f-otro').value);
   entrada.nombre_visible = limpiarTexto($('f-nombre').value);
-  if (limpiarTexto($('f-rol').value)) entrada.rol = limpiarTexto($('f-rol').value);
+  entrada.rol = limpiarTexto($('f-rol').value);
   if ($('f-pais').value) entrada.pais = $('f-pais').value;
   entrada.mensaje = $('f-mensaje').value.trim();
   entrada.consentimiento_publicar = $('f-consentimiento').checked;
 
+  const amables = {
+    curso: 'form_error_curso',
+    curso_otro: 'form_error_otro',
+    nombre_visible: 'form_error_nombre',
+    rol: 'form_error_rol',
+    pais: 'form_error_pais',
+    mensaje: 'form_error_mensaje',
+    consentimiento_publicar: 'form_error_consentimiento',
+  };
+  const campoDe = (e) => Object.keys(amables).find((c) => e === `${c}: falta el campo` || e.startsWith(`${c}:`));
+  const textoError = (e) => {
+    const c = campoDe(e);
+    if (c && (e === `${c}: falta el campo` || e.includes('al menos') || e.endsWith('tiene que ser true para poder publicarse') || (c === 'pais' && e.includes('código')))) return t(amables[c]);
+    return e;
+  };
+
   let errores = validarTestimonio(entrada, datos.ctx).filter((e) => !e.startsWith('id:') && !e.startsWith('cohorte:'));
   if (!cursoDatos && !esOtro) errores = [`${t('form_curso')}: ${t('form_curso_elegir')}`, ...errores.filter((e) => !e.startsWith('curso:'))];
-  $('f-otro').setAttribute('aria-invalid', String(errores.some((e) => e.startsWith('curso_otro:'))));
+  const porCampo = {
+    curso: 'f-curso', curso_otro: 'f-otro', nombre_visible: 'f-nombre',
+    rol: 'f-rol', pais: 'f-pais', mensaje: 'f-mensaje', consentimiento_publicar: 'f-consentimiento',
+  };
+  const invalidos = new Set(errores.map(campoDe).filter(Boolean));
+  for (const [campo, id] of Object.entries(porCampo)) {
+    const n = $(id);
+    const mal = invalidos.has(campo);
+    n.setAttribute('aria-invalid', String(mal));
+    const ids = (n.getAttribute('aria-describedby') || '').split(/\s+/).filter((x) => x && x !== 'form-errores');
+    if (mal) ids.push('form-errores');
+    if (ids.length) n.setAttribute('aria-describedby', ids.join(' '));
+    else n.removeAttribute('aria-describedby');
+  }
   const caja = $('form-errores');
   if (errores.length) {
-    caja.replaceChildren(el('p', { text: t('form_errores') }), el('ul', {}, errores.map((e) => el('li', { text: e }))));
+    const vistos = new Set();
+    const lista = [];
+    for (const e of errores) {
+      const tx = textoError(e);
+      if (vistos.has(tx)) continue;
+      vistos.add(tx);
+      lista.push(tx);
+    }
+    caja.replaceChildren(el('p', { text: t('form_errores') }), el('ul', {}, lista.map((e) => el('li', { text: e }))));
     caja.hidden = false;
     $('resultado').hidden = true;
     caja.focus();

@@ -1,36 +1,67 @@
-# Publicar el muro en academiaqa.com/testimonios
+# Publicar el muro en academiaqa.com y en simonethg.com
 
-Estado verificado el 02/12/2026 con `curl` (solo lectura): `https://academiaqa.com/testimonios` responde 404 (la ruta está libre) y `https://www.academiaqa.com/…` redirige con 301 a `https://academiaqa.com/…`. El sitio es WordPress en Hostinger (`platform: hostinger`, `x-turbo-charged-by: LiteSpeed`), detrás de la red de Hostinger (`server: cloudflare`).
+El muro vive en un solo repo (`Simonethg/testimonios`) y se publica en dos URL. El contenido (mensajes, cursos, formulario) es el mismo. El diseño cambia según el sitio: AcademiaQA en `academiaqa.com/testimonios` y la marca personal de SimonethG, con el logo de AcademiaQA como cobrand, en `simonethg.com/testimonios`.
 
-## Recomendado: carpeta estática dentro de `public_html`
+La URL canónica, para buscadores e IA, es siempre `https://academiaqa.com/testimonios`. La copia en simonethg.com no compite: apunta a esa misma canónica.
 
-El muro es HTML, CSS y JS estáticos con rutas relativas. Si existe una carpeta real `public_html/testimonios/`, el servidor la entrega antes de pasarle la petición a WordPress (las reglas de reescritura de WordPress solo actúan cuando el archivo o la carpeta no existen). Por eso:
+## Cómo se arma cada copia
+
+En el repo, después de `npm test && npm run validar && npm run generar`:
+
+```bash
+npm run armar -- --sitio=academiaqa --salida=_sitio-academiaqa
+npm run armar -- --sitio=simonethg --salida=_sitio-simonethg
+```
+
+Cada carpeta lleva `index.html`, `embed.html`, `assets`, `data`, `i18n`, las licencias y el `.htaccess` (bloquea `.git` y archivos ocultos, y desactiva el listado de directorios). Las rutas son relativas, así que funcionan en `/testimonios/`.
+
+Esas carpetas se publican en ramas solo de despliegue, sin el código fuente:
+
+- Rama `hostinger`: copia de AcademiaQA, ya publicada en `academiaqa.com/testimonios`.
+- Rama `hostinger-simonethg`: copia de SimonethG, para `simonethg.com/testimonios`.
+
+## Cómo subirlo a Hostinger
+
+Los dos sitios están en la misma cuenta de Hostinger, en carpetas distintas del documento raíz. El muro es HTML, CSS y JS estáticos: si existe una carpeta real `public_html/testimonios/`, el servidor la entrega antes de pasarle la petición a WordPress o al sitio estático (las reglas de reescritura solo actúan cuando el archivo o la carpeta no existen). Por eso:
 
 - **No se toca el DNS.** `/testimonios` es una ruta del mismo dominio, no un subdominio nuevo. No se borra ningún registro.
 - **No se activa el CDN de Hostinger.** No hace falta.
-- **No se cambia WordPress**: ni plugins, ni temas, ni páginas.
+- **No se cambia WordPress ni el resto del sitio**: ni plugins, ni temas, ni páginas, ni el menú (eso lo decide Simoneth cuando quiera).
+- **No se usa `hosting_deploy` con `path`**, porque esa operación pisa el documento raíz. Se usa `hosting_git_deploy-website-repository` con `directory=testimonios` y la rama que corresponda.
+- **No se borra nada** del sitio existente. La carpeta `testimonios` es nueva.
 
-### Pasos (después de que Simoneth apruebe)
+Antes de crear la carpeta, hay que comprobar que la ruta está libre: `https://dominio/testimonios/` responde 404 y no hay una página de WordPress (ni una entrada en el sitemap) con el slug `testimonios`.
 
-1. Armar el sitio: en el repo, `npm test && npm run validar && npm run generar` y copiar `index.html embed.html CONTRIBUTING.md LICENSE LICENSE-CONTENT assets data i18n` a una carpeta `_sitio/` (es lo que ya hace la acción «Publicar en GitHub Pages»).
-2. En hPanel → Archivos → Administrador de archivos, crear `public_html/testimonios/` y subir ahí el contenido de `_sitio/` (o comprimirlo en un zip y extraerlo). Alternativa: FTP o SFTP con una cuenta de Hostinger limitada a esa carpeta.
-3. Verificar:
-   - `curl -I https://academiaqa.com/testimonios/` responde 200 (y `/testimonios` sin barra redirige a `/testimonios/`).
-   - `view-source:` muestra `<link rel="canonical">`, Open Graph y el JSON-LD.
-   - El muro carga con los mensajes y el formulario funciona (usa rutas relativas, así que no depende del dominio).
-4. **No crear en WordPress una página o entrada con el slug `testimonios`**: la carpeta real la taparía (o confundiría al editor).
-5. Enlazarlo: agregar «Testimonios» al menú de WordPress como enlace personalizado a `/testimonios/` (un cambio de contenido que decide Simoneth, no se hace desde acá) y, si usa Yoast o Rank Math, pedir la URL en Google Search Console («Inspección de URLs» → «Solicitar indexación»), porque esas herramientas solo listan lo que está en WordPress.
+| Sitio | Rama | Directorio |
+|---|---|---|
+| `academiaqa.com/testimonios` | `hostinger` | `testimonios` |
+| `simonethg.com/testimonios` | `hostinger-simonethg` | `testimonios` |
 
 ### Mantener los mensajes al día
 
-Los mensajes entran por Pull Request y GitHub Pages se actualiza solo. La copia en Hostinger hay que resubirla cuando cambien. Dos caminos, a elegir por Simoneth:
+Los mensajes entran por Pull Request. En cada push a `main`, dos acciones de GitHub corren solas:
 
-- **Manual:** repetir el paso 2 cuando se una un PR (sirve para el cierre del ciclo y poco más).
-- **Automático:** sumar un job al workflow `publicar-pages.yml` que, después de armar `_sitio/`, lo suba por SFTP a `public_html/testimonios/` con una acción fijada por SHA y credenciales en *Secrets* del repo. Requiere crear una cuenta SFTP en hPanel limitada a esa carpeta. No se configura sin su OK.
+1. **Publicar en GitHub Pages** actualiza `https://simonethg.github.io/testimonios/` (tema AcademiaQA).
+2. **Publicar ramas de Hostinger** arma las dos copias y actualiza por la fuerza las ramas `hostinger` y `hostinger-simonethg`, solo con `GITHUB_TOKEN` (`contents: write`).
+
+Eso deja las ramas al día. Para que `academiaqa.com/testimonios` y `simonethg.com/testimonios` se actualicen solas también, hace falta un webhook de despliegue automático de Hostinger. El conector de Hostinger que usamos no expone ese webhook ni un «Get/Update Git auto-deployment settings» usable: el despliegue con `hosting_git_deploy-website-repository` es un pull a pedido. Si más adelante Hostinger da una URL de webhook (en hPanel, Git → auto-deploy), hay que guardarla como secret del repo, **nunca en el código**:
+
+- `HOSTINGER_DEPLOY_WEBHOOK_ACADEMIAQA`
+- `HOSTINGER_DEPLOY_WEBHOOK_SIMONETHG`
+
+La acción las llama con `POST` cuando existen. Hasta entonces, después de que la acción actualice las ramas, hay que redesplegar en Hostinger (mismo comando, `directory=testimonios`, ramas `hostinger` y `hostinger-simonethg`).
+
+### Verificación
+
+- `curl -I https://academiaqa.com/testimonios/` y `curl -I https://simonethg.com/testimonios/` responden 200.
+- El título y la bajada «Mensajes de quienes vieron cursos y capacitaciones con SimonethG» están en las dos.
+- El `<link rel="canonical">` apunta a `https://academiaqa.com/testimonios` en las dos.
+- `https://academiaqa.com/` y `https://simonethg.com/` siguen en 200.
+- `https://dominio/testimonios/.git` responde 403 o 404.
 
 ### Cache
 
-Las peticiones HTML y JSON pasan por la red de Hostinger con `cf-cache-status: BYPASS` en la home. Si algún día un archivo estático de `assets/` quedara viejo, se renombra o se purga la caché desde hPanel; no hace falta activar nada nuevo.
+Si un archivo estático de `assets/` quedara viejo, se renombra o se purga la caché desde hPanel; no hace falta activar nada nuevo.
 
 ## Alternativas descartadas
 
@@ -43,4 +74,4 @@ Las peticiones HTML y JSON pasan por la red de Hostinger con `cf-cache-status: B
 
 ## Canonical: `www` o sin `www`
 
-`www.academiaqa.com` redirige (301) a `academiaqa.com`, y el resto del sitio (`og:url`, canonical de la home) usa `https://academiaqa.com/`. Por eso `data/sitio.json` tiene `https://academiaqa.com/testimonios` como `url_canonica`. Un canonical que apunta a una URL que redirige a otra es contradictorio para los buscadores. Si se prefiere `www`, hay que cambiarlo **en todo el sitio** (WordPress incluido); después, editar `url_canonica` y `url_organizacion` en `data/sitio.json` y correr `npm run generar`.
+`www.academiaqa.com` redirige (301) a `academiaqa.com`, y el resto del sitio usa `https://academiaqa.com/`. Por eso `data/sitio.json` y `data/sitios/simonethg.json` tienen `https://academiaqa.com/testimonios` como `url_canonica`. Un canonical que apunta a una URL que redirige a otra es contradictorio para los buscadores. Si se prefiere `www`, hay que cambiarlo **en todo el sitio** (WordPress incluido); después, editar `url_canonica` y `url_organizacion` en los JSON de sitio y correr `npm run generar`.
