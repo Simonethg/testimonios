@@ -2,7 +2,7 @@
 
 **Muro:** https://simonethg.github.io/testimonios/ · **Casa definitiva:** https://academiaqa.com/testimonios · **Guía para dejar tu mensaje:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
-Los mensajes de las personas que pasaron por los cursos y eventos de AcademiaQA y de Simoneth Gomez (@SimonethG · @academia_qa). Sirve para cualquier curso o evento: se suman desde `data/cursos.json`, sin tocar código, y quien no encuentra el suyo elige «Otro» y lo escribe.
+Los mensajes de quienes vieron cursos y capacitaciones con SimonethG (Simoneth Gomez) en AcademiaQA (@SimonethG · @academia_qa). Sirve para cualquier curso o evento: se suman desde `data/cursos.json`, sin tocar código, y quien no encuentra el suyo elige «Otro» y lo escribe.
 
 - **Muro:** una sola pantalla, sin scroll y con pocos elementos: el título, una línea que explica qué es, el selector de curso o evento, un botón «Dejar mi mensaje» y los mensajes, que se pasan de página con flechas si no entran.
 - **Widget:** `embed.html?curso=...`, para que la página de cada curso o evento en www.simonethg.com y academiaqa.com muestre sus propios mensajes.
