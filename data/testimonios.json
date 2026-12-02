@@ -1,14 +1,49 @@
 [
   {
-    "id": "2026-12-02-test",
+    "id": "2026-12-02-agus-t",
     "curso": "otro",
     "cohorte": "general",
     "fecha": "2026-12-02",
-    "curso_otro": "test",
-    "nombre_visible": "test",
-    "rol": "test",
-    "pais": "KH",
-    "mensaje": "testtest kndlld lñdjñd",
+    "curso_otro": "20 días de QA",
+    "nombre_visible": "Agus T.",
+    "pais": "AR",
+    "mensaje": "Gracias a AcademiaQA y a SimonethG por el empujón para seguir creciendo",
+    "consentimiento_publicar": true
+  },
+  {
+    "id": "2026-12-02-ana-m",
+    "curso": "otro",
+    "cohorte": "general",
+    "fecha": "2026-12-02",
+    "curso_otro": "Cursos de AcademiaQA",
+    "nombre_visible": "Ana M.",
+    "rol": "Tester QA",
+    "pais": "CL",
+    "mensaje": "Muchas Gracias Simoneth Gomez Fernandez y Matías Panusopulos por todo el conocimiento valioso que nos compartieron y por el acompañamiento día a día.",
+    "consentimiento_publicar": true
+  },
+  {
+    "id": "2026-12-02-andrea-p",
+    "curso": "otro",
+    "cohorte": "general",
+    "fecha": "2026-12-02",
+    "curso_otro": "Cursos de AcademiaQA",
+    "nombre_visible": "Andrea P.",
+    "rol": "QA Manual Engineer",
+    "pais": "AR",
+    "mensaje": "Los cursos de Academia QA me ayudaron a poder iniciarme en el mundo de IT y conseguir mi primer trabajo en este rubro.",
+    "consentimiento_publicar": true
+  },
+  {
+    "id": "2026-12-02-carolina-a",
+    "curso": "otro",
+    "cohorte": "general",
+    "fecha": "2026-12-02",
+    "curso_otro": "Cursos de AcademiaQA",
+    "nombre_visible": "Carolina A.",
+    "rol": "Estudiante",
+    "pais": "CL",
+    "mensaje": "Muy agradecida con Simoneth G. y con todo el equipo de la academia por la información tan valiosa recibida, su orientación profesional y su cálido acompañamiento. Sé que no es un camino sencillo, pero te hacen sentir que no estás sol@ en esto.",
     "consentimiento_publicar": true
   }
 ]
