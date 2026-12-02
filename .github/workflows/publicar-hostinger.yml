@@ -73,11 +73,16 @@ jobs:
           set -euo pipefail
           avisar() {
             local nombre="$1" url="$2"
-            if [ -n "${url}" ]; then
-              curl -fsS -X POST "${url}" >/dev/null
-              echo "Hostinger recibió el aviso de ${nombre}."
-            else
+            if [ -z "${url}" ]; then
               echo "No hay secret de webhook para ${nombre}. La rama se actualizó; hay que redesplegar en Hostinger o cargar el secret."
+              return 0
+            fi
+            local code
+            code="$(curl -sS -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data '{}' "${url}" || true)"
+            if echo "${code}" | grep -qE '^(200|201|202|204)$'; then
+              echo "Hostinger recibió el aviso de ${nombre} (HTTP ${code})."
+            else
+              echo "El webhook de ${nombre} respondió HTTP ${code:-error}. La rama sí se actualizó; hay que redesplegar en Hostinger."
             fi
           }
           avisar academiaqa.com "${HOOK_AQA}"

@@ -44,10 +44,10 @@ test('rol: texto libre de hasta 40; 41 no pasa; sin links ni email', () => {
   assert.ok(validarTestimonio({ ...base(), rol: 'qa@mail.com' }, ctx).length);
 });
 
-test('rol y país son obligatorios en el formato nuevo', () => {
+test('el país es obligatorio en el formato nuevo; un rol ausente se admite', () => {
   const { rol, ...sinRol } = base();
   const { pais, ...sinPais } = base();
-  assert.ok(validarTestimonio(sinRol, ctx).some((e) => e.startsWith('rol:')), 'falta rol');
+  assert.deepEqual(validarTestimonio(sinRol, ctx), [], 'sin rol, con país, sigue siendo válido');
   assert.ok(validarTestimonio(sinPais, ctx).some((e) => e.startsWith('pais:')), 'falta pais');
   assert.ok(validarTestimonio({ ...base(), rol: '' }, ctx).length, 'rol vacío');
 });
