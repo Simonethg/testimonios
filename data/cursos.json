@@ -1,0 +1,20 @@
+[
+  {
+    "id": "testingai-vivo",
+    "tipo": "curso",
+    "nombre": { "es": "TestingAI (en vivo)", "en": "TestingAI (live)" },
+    "nombre_corto": { "es": "TestingAI", "en": "TestingAI" },
+    "cohorte_actual": "2026-10",
+    "tono": 0,
+    "url": "https://academiaqa.com/courses/testingai/"
+  },
+  {
+    "id": "carrera-qa-ia",
+    "tipo": "curso",
+    "nombre": { "es": "Carrera QA con IA (asincrónica)", "en": "QA Career with AI (self-paced)" },
+    "nombre_corto": { "es": "Carrera QA con IA", "en": "QA Career with AI" },
+    "cohorte_actual": "asincronica",
+    "tono": 1,
+    "url": "https://academiaqa.com/courses/carrera-qa-con-ia/"
+  }
+]
