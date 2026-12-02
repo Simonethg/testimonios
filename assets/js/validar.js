@@ -64,14 +64,14 @@ export function validarTestimonio(t, ctx = {}) {
   for (const campo of OBLIGATORIOS) {
     if (!(campo in t)) errores.push(`${campo}: falta el campo`);
   }
-  // Formato nuevo: rol y país son obligatorios. Los archivos viejos con
-  // rol_o_pais o clase_relacionada siguen siendo válidos sin esos campos.
+  // Formato nuevo: el país es obligatorio. El rol, si está, se valida; si
+  // falta, el archivo sigue siendo válido (mensajes curados o viejos).
+  // Los archivos con rol_o_pais o clase_relacionada, o sin rol ni país,
+  // también siguen siendo válidos. El formulario sigue pidiendo los dos.
   const formatoViejo = 'rol_o_pais' in t || 'clase_relacionada' in t
     || (!('rol' in t) && !('pais' in t));
   if (!formatoViejo) {
-    for (const campo of ['rol', 'pais']) {
-      if (!(campo in t)) errores.push(`${campo}: falta el campo`);
-    }
+    if (!('pais' in t)) errores.push('pais: falta el campo');
   }
 
   if ('id' in t && (typeof t.id !== 'string' || !RE_ID.test(t.id) || t.id.length > 60)) {
