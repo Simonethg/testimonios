@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "2026-12-02-test",
+    "curso": "otro",
+    "cohorte": "general",
+    "fecha": "2026-12-02",
+    "curso_otro": "test",
+    "nombre_visible": "test",
+    "rol": "test",
+    "pais": "KH",
+    "mensaje": "testtest kndlld lñdjñd",
+    "consentimiento_publicar": true
+  }
+]
