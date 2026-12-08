@@ -16,5 +16,14 @@
     "cohorte_actual": "asincronica",
     "tono": 1,
     "url": "https://academiaqa.com/courses/carrera-qa-con-ia/"
+  },
+  {
+    "id": "tu-estudio-de-video-dirigido-por-grok-bot",
+    "tipo": "curso",
+    "nombre": { "es": "Tu estudio de video, dirigido por Grok Bot (asincrónico)", "en": "Your video studio, directed by Grok Bot (self-paced)" },
+    "nombre_corto": { "es": "Tu estudio de video con Grok Bot", "en": "Your video studio with Grok Bot" },
+    "cohorte_actual": "asincronica",
+    "tono": 2,
+    "url": "https://academiaqa.com/courses/tu-estudio-de-video-dirigido-por-grok-bot/"
   }
 ]
