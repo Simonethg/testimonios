@@ -2,7 +2,7 @@
 // canonical, Open Graph, Twitter Card, JSON-LD (schema.org) y una lista <noscript> con los mensajes.
 // Solo usa datos reales: los mensajes validados y data/cursos.json. NUNCA genera calificaciones
 // (ni aggregateRating ni reviewRating), porque el muro no las tiene.
-// Lo corre `npm run generar` (y por eso la acción de GitHub Pages); es idempotente.
+// Lo corre `npm run generar` (y por eso la acción «Publicar ramas de Hostinger»); es idempotente.
 import { readFile, writeFile } from 'node:fs/promises';
 import { leerJSON, raiz } from './datos.mjs';
 

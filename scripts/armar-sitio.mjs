@@ -1,11 +1,12 @@
 // Arma la carpeta estática para Hostinger, con el tema de un sitio.
 //   node scripts/armar-sitio.mjs --sitio=simonethg --salida=_sitio
 // Copia el muro (rutas relativas), aplica data-sitio, favicon, color de tema
-// y preload, y suma el .htaccess. El canonical no cambia: siempre es
+// y preload, suma el .htaccess y versiona los assets (?v=<hash>). El canonical no cambia: siempre es
 // https://academiaqa.com/testimonios.
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { leerJSON, raiz } from './datos.mjs';
+import { versionarSitio } from './versionar-assets.mjs';
 
 const CANONICA = 'https://academiaqa.com/testimonios';
 
@@ -75,6 +76,8 @@ export async function armarSitio({ sitioId = 'academiaqa', salida = '_sitio' } =
     const nuevo = parchear(html, sitio);
     if (nuevo !== html) await writeFile(ruta, nuevo);
   }
+  // ?v=<hash> en CSS, JS, módulos, i18n y datos, para que ninguna caché mezcle versiones.
+  await versionarSitio(dest);
   return { dest, sitio };
 }
 

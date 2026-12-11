@@ -39,10 +39,9 @@ Antes de crear la carpeta, hay que comprobar que la ruta está libre: `https://d
 
 ### Mantener los mensajes al día
 
-Los mensajes entran por Pull Request. En cada push a `main`, dos acciones de GitHub corren solas:
+Los mensajes entran por Pull Request. En cada push a `main`, la acción de GitHub corre sola:
 
-1. **Publicar en GitHub Pages** actualiza `https://simonethg.github.io/testimonios/` (tema AcademiaQA).
-2. **Publicar ramas de Hostinger** arma las dos copias y suma un commit en las ramas `hostinger` y `hostinger-simonethg` (sin reescribir la historia, para que Hostinger pueda hacer pull), solo con `GITHUB_TOKEN` (`contents: write`).
+1. **Publicar ramas de Hostinger** corre `npm run generar` (índice y SEO), arma las dos copias y suma un commit en las ramas `hostinger` y `hostinger-simonethg` (sin reescribir la historia, para que Hostinger pueda hacer pull), solo con `GITHUB_TOKEN` (`contents: write`).
 
 Eso deja las ramas al día. Para que `academiaqa.com/testimonios` y `simonethg.com/testimonios` se actualicen solas, la acción llama (si existen) a los webhooks de auto-despliegue que Hostinger lista junto a cada repositorio en `hosting_git_list-website-repositories`. Esas URL se guardan como secrets del repo, **nunca en el código**:
 

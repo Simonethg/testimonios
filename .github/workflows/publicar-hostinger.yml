@@ -1,7 +1,9 @@
 name: Publicar ramas de Hostinger
 
-# Arma las copias estáticas (AcademiaQA y SimonethG) y actualiza por la fuerza
-# las ramas hostinger y hostinger-simonethg. GitHub Pages sigue en publicar-pages.yml.
+# Arma las copias estáticas (AcademiaQA y SimonethG) y actualiza
+# las ramas hostinger y hostinger-simonethg.
+# Corre `npm run generar` (índice y bloque SEO) y versiona los assets (?v=<hash>)
+# antes de armar las copias, así un PR de alumno unido en main se publica solo.
 on:
   push:
     branches: [main]
