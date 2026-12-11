@@ -1,6 +1,6 @@
 // Junta los archivos de data/testimonios/<curso>/ en data/testimonios.json,
 // el archivo público que leen la página, el widget y los otros sitios.
-// Lo corre la acción de GitHub Pages en cada cambio de main, y a mano: npm run generar
+// Lo corre la acción «Publicar ramas de Hostinger» en cada cambio de main, y a mano: npm run generar
 import { writeFile } from 'node:fs/promises';
 import { contexto, leerTestimonios, raiz } from './datos.mjs';
 import { generarSeo } from './generar-seo.mjs';

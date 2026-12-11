@@ -1,6 +1,6 @@
 # Muro de gratitud · Testimonios de AcademiaQA
 
-**Muro:** https://academiaqa.com/testimonios · también en https://simonethg.com/testimonios · **Vista en GitHub Pages:** https://simonethg.github.io/testimonios/ · **Guía para dejar tu mensaje:** [CONTRIBUTING.md](CONTRIBUTING.md)
+**Muro:** https://academiaqa.com/testimonios · también en https://simonethg.com/testimonios · **Guía para dejar tu mensaje:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
 Los mensajes de quienes vieron cursos y capacitaciones con SimonethG (Simoneth Gomez) en AcademiaQA (@SimonethG · @academia_qa). Sirve para cualquier curso o evento: se suman desde `data/cursos.json`, sin tocar código, y quien no encuentra el suyo elige «Otro» y lo escribe.
 
@@ -19,7 +19,7 @@ Solo por **Pull Request**, con **un archivo por persona** para que no haya choqu
 2. Abre el Pull Request con la plantilla, que incluye la casilla de consentimiento.
 3. La acción **Validar testimonios** (`.github/workflows/validar-testimonios.yml`) revisa cada archivo: campos, largos, que el curso esté en `data/cursos.json` (o sea «otro», con su `curso_otro`), que el país sea un código ISO válido, que la carpeta, la fecha y el id coincidan con el nombre, y que no haya email, teléfono, links ni HTML. Si el PR viene de un fork, solo puede **agregar** archivos dentro de `data/testimonios/<curso>/`.
 4. Simoneth revisa el texto y lo une. **Unido = aprobado.**
-5. La acción **Publicar en GitHub Pages** (`.github/workflows/publicar-pages.yml`) junta todos los archivos en `data/testimonios.json` y publica el sitio. No hace falta servidor.
+5. La acción **Publicar ramas de Hostinger** (`.github/workflows/publicar-hostinger.yml`) corre `npm run generar`, que junta todos los archivos en `data/testimonios.json` y actualiza el bloque SEO de `index.html`; después arma las copias de academiaqa.com y simonethg.com con los assets versionados (`?v=<hash>`) y avisa a Hostinger. En unos minutos el mensaje aparece en https://academiaqa.com/testimonios y https://simonethg.com/testimonios, sin pasos manuales. El índice regenerado queda en las ramas de deploy; en `main` puede quedar la versión anterior hasta que alguien corra `npm run generar`.
 
 La página y el widget, además, vuelven a validar cada entrada en el navegador y no muestran las que no cumplan las reglas o no tengan `consentimiento_publicar: true`.
 
@@ -105,9 +105,7 @@ npm run validar                  # valida cada archivo
 
 ## Publicarlo
 
-### GitHub Pages
-
-El repo público es [`Simonethg/testimonios`](https://github.com/Simonethg/testimonios), con **Settings → Pages → Source: GitHub Actions**. En cada cambio de `main`, la acción valida, genera `data/testimonios.json` y el bloque SEO de `index.html`, y publica en **https://simonethg.github.io/testimonios/**. Si cambia el nombre del repo, hay que actualizar `REPO_URL` en `assets/js/config.js`.
+El repo público es [`Simonethg/testimonios`](https://github.com/Simonethg/testimonios). GitHub Pages está desactivado: el muro se publica solo en academiaqa.com y simonethg.com. Si cambia el nombre del repo, hay que actualizar `REPO_URL` en `assets/js/config.js`.
 
 Conviene activar en **Settings → Branches** la regla de `main` que pide el check «Validar testimonios» en verde antes de unir.
 
@@ -127,7 +125,7 @@ Nunca se generan calificaciones: no hay `aggregateRating` ni `reviewRating`, por
 
 ## Usar los mensajes en otro sitio
 
-En los ejemplos, `BASE` es `https://simonethg.github.io/testimonios`.
+En los ejemplos, `BASE` es `https://academiaqa.com/testimonios`.
 
 ### Opción 1: widget con iframe (lo más simple, sirve en WordPress)
 
@@ -135,7 +133,7 @@ En un bloque «HTML personalizado»:
 
 ```html
 <iframe
-  src="https://simonethg.github.io/testimonios/embed.html?curso=testingai-vivo&lang=es&tema=claro&max=6"
+  src="https://academiaqa.com/testimonios/embed.html?curso=testingai-vivo&lang=es&tema=claro&max=6"
   title="Mensajes de alumnos de TestingAI"
   loading="lazy"
   style="width:100%;border:0;min-height:420px"
@@ -143,7 +141,7 @@ En un bloque «HTML personalizado»:
 <script>
   // Opcional: ajusta la altura del iframe a su contenido.
   window.addEventListener('message', function (e) {
-    if (e.origin !== 'https://simonethg.github.io') return;
+    if (e.origin !== 'https://academiaqa.com') return;
     if (e.data && e.data.tipo === 'testimonios-academiaqa:altura') {
       document.getElementById('testimonios-aqa').style.height = e.data.altura + 'px';
     }
@@ -161,16 +159,16 @@ Parámetros de `embed.html`:
 | `max` | 1 a 24 | Cuántos mensajes mostrar (los más nuevos primero). Por defecto, 6. |
 | `titulo` | `0` | Oculta el título del widget. |
 
-Si el sitio tiene una Content Security Policy, tiene que permitir `frame-src https://simonethg.github.io`.
+Si el sitio tiene una Content Security Policy, tiene que permitir `frame-src https://academiaqa.com`.
 
 ### Opción 2: leer el JSON y pintarlo con el estilo del sitio
 
-`data/testimonios.json` es una lista con todos los mensajes publicados, los más nuevos primero, y la genera la acción de Pages. GitHub Pages sirve los archivos con `Access-Control-Allow-Origin: *`, así que se pueden leer desde cualquier dominio:
+`data/testimonios.json` es una lista con todos los mensajes publicados, los más nuevos primero, y la genera la acción de Hostinger en cada cambio de `main`:
 
 ```html
 <ul id="testimonios"></ul>
 <script>
-  fetch('https://simonethg.github.io/testimonios/data/testimonios.json')
+  fetch('https://academiaqa.com/testimonios/data/testimonios.json')
     .then(function (r) { return r.json(); })
     .then(function (lista) {
       var ul = document.getElementById('testimonios');
