@@ -1,5 +1,16 @@
 [
   {
+    "id": "2026-12-11-prueba-qa",
+    "curso": "testingai-vivo",
+    "cohorte": "2026-10",
+    "fecha": "2026-12-11",
+    "nombre_visible": "Prueba QA",
+    "rol": "QA",
+    "pais": "AR",
+    "mensaje": "Mensaje de prueba temporal para verificar que la publicación automática funciona. Se elimina enseguida.",
+    "consentimiento_publicar": true
+  },
+  {
     "id": "2026-12-10-daii",
     "curso": "testingai-vivo",
     "cohorte": "2026-10",

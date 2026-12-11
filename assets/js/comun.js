@@ -63,7 +63,7 @@ export function formatearFecha(iso, opciones = { day: 'numeric', month: 'short' 
 /** Carga cursos o eventos (data/cursos.json), países y mensajes publicados. */
 export async function cargarDatos() {
   const [cursos, paises, reales] = await Promise.all([
-    leerJSON('data/cursos.json?v=228f0678dd'), leerJSON('data/paises.json?v=2c310cac8e'), leerJSON('data/testimonios.json?v=4c1c6b0220'),
+    leerJSON('data/cursos.json?v=228f0678dd'), leerJSON('data/paises.json?v=2c310cac8e'), leerJSON('data/testimonios.json?v=75cb055b08'),
   ]);
   const lista = Array.isArray(reales) ? reales : [];
   const ctx = { cursos: cursos.map((c) => c.id), paises };
