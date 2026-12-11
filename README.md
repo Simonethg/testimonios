@@ -4,7 +4,7 @@
 
 Los mensajes de quienes vieron cursos y capacitaciones con SimonethG (Simoneth Gomez) en AcademiaQA (@SimonethG · @academia_qa). Sirve para cualquier curso o evento: se suman desde `data/cursos.json`, sin tocar código, y quien no encuentra el suyo elige «Otro» y lo escribe.
 
-- **Muro:** una sola pantalla, sin scroll y con pocos elementos: el título, una línea que explica qué es, el selector de curso o evento, un botón «Dejar mi mensaje» y los mensajes, que se pasan de página con flechas si no entran.
+- **Muro:** el título, una línea que explica qué es, el selector de curso o evento, un botón «Dejar mi mensaje» y todos los mensajes. Se ven los que entran en la pantalla y el resto se alcanza desplazando la página (sin páginas ni flechas que escondan mensajes). En el pie hay un QR que abre el muro con el formulario a la vista.
 - **Widget:** `embed.html?curso=...`, para que la página de cada curso o evento en www.simonethg.com y academiaqa.com muestre sus propios mensajes.
 - **Datos abiertos:** `data/testimonios.json`, un JSON público que cualquier sitio puede leer.
 - **SEO y lectura por IA:** canonical, Open Graph, Twitter Card y JSON-LD (schema.org) dentro de `index.html`, más una lista `<noscript>` con los mensajes. Ver «Buscadores y asistentes de IA».
@@ -52,7 +52,7 @@ Todo sale de `data/cursos.json`: el selector del muro, el del formulario, los te
 ## Estructura
 
 ```
-index.html                     Muro (una pantalla) con las ventanas «Dejar mi mensaje» y «Privacidad»
+index.html                     Muro con las ventanas «Dejar mi mensaje» y «Privacidad»
 embed.html                     Widget para insertar en otros sitios (no se indexa)
 data/cursos.json               Cursos y eventos habilitados (el selector sale de acá)
 data/paises.json               Códigos ISO 3166-1 de los países del formulario (los nombres salen del navegador, en español o inglés)
@@ -199,7 +199,8 @@ Solo se publica lo que la persona escribe: su nombre visible, su rol actual, su 
 ## Calidad
 
 - Accesibilidad: WCAG 2.2 AA, revisada con axe en escritorio y móvil, en modo claro y oscuro, también con las ventanas abiertas. Se usa con teclado (las ventanas retienen el foco, se cierran con Escape y lo devuelven al botón) y respeta `prefers-reduced-motion`.
-- Una pantalla: el muro calcula cuántas tarjetas entran en el alto disponible y pagina el resto. Si no entra ni una (por ejemplo, con zoom al 200 %), el muro se desplaza por dentro y no se pierde contenido.
+- Scroll normal de la página: se pintan todas las tarjetas del curso elegido y se llega a las que no entran con la rueda, el dedo o el teclado (flechas, Re Pág, Espacio). No hay paginación ni contenedores con scroll propio, así que el zoom al 200 % y el reflujo a 320 px no pierden contenido.
+- QR del pie: `assets/img/qr-muro-academiaqa.svg` y `assets/img/qr-muro-simonethg.svg` abren `https://<sitio>/testimonios/?dejar=1`, que muestra el muro con «¿Cómo dejo mi mensaje?» abierto. Las URL están en `QR_POR_SITIO` (`assets/js/config.js`). Si cambian, se regeneran los SVG con zona de silencio de 4 módulos: `python3 -c "import segno; segno.make('<URL>', error='m' (o 'l' si la URL no entra), boost_error=False).save('assets/img/qr-muro-<sitio>.svg', border=4, omitsize=True, xmldecl=False, nl=False)"`.
 - Seguridad: Content Security Policy sin scripts en línea, todo el texto de los alumnos se pinta con `textContent`, sin dependencias externas, y las acciones de GitHub corren con permisos mínimos y fijadas por SHA.
 - Idiomas: español e inglés.
 

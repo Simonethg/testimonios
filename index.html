@@ -231,7 +231,7 @@
         <p class="bajada" data-i18n="bajada"></p>
       </div>
       <div class="portada__personaje" aria-hidden="true"></div>
-      <button type="button" class="boton boton--grande" data-abrir="dialogo-como">
+      <button type="button" class="boton boton--grande" id="boton-dejar" data-abrir="dialogo-como">
         <svg class="boton__icono" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="2"/></svg>
         <span data-i18n="cta_dejar">Dejar mi mensaje</span>
       </button>
@@ -253,11 +253,6 @@
           <p id="vacio-texto" class="vacio__texto"></p>
         </div>
       </div>
-      <nav id="paginacion" class="paginacion" data-i18n-aria="paginacion" aria-label="Paginación del muro" hidden>
-        <button type="button" class="boton-chico boton-icono" id="pagina-anterior"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visualmente-oculto" data-i18n="anterior">Anterior</span></button>
-        <p id="pagina-texto" class="paginacion__texto" aria-live="polite"></p>
-        <button type="button" class="boton-chico boton-icono" id="pagina-siguiente"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visualmente-oculto" data-i18n="siguiente">Siguiente</span></button>
-      </nav>
     </section>
     <!-- seo-lista:inicio -->
     <noscript>
@@ -275,10 +270,14 @@
   </main>
 
   <footer class="pie contenedor">
-    <a class="pie__qr" href="https://www.simonethg.com">
-      <img src="assets/img/qr-simonethg.svg" width="36" height="36" alt="Código QR que lleva a www.simonethg.com" data-i18n-alt="pie_qr_alt">
-      <span class="pie__handles"><span>@SimonethG · @academia_qa</span><span class="pie__sitio">www.simonethg.com</span></span>
-    </a>
+    <figure class="pie__qr">
+      <img id="qr-img" src="assets/img/qr-muro-academiaqa.svg" width="111" height="111" alt="Código QR que abre el muro de gratitud para dejar tu mensaje" data-i18n-alt="pie_qr_alt">
+      <figcaption class="pie__qr-texto">
+        <span class="pie__qr-titulo" data-i18n="pie_qr_titulo">Escanea el código y deja tu mensaje</span>
+        <span class="pie__sitio" id="qr-url">academiaqa.com/testimonios</span>
+        <span class="pie__handles">@SimonethG · @academia_qa</span>
+      </figcaption>
+    </figure>
     <p class="pie__links"><button type="button" class="enlace" data-abrir="dialogo-privacidad" data-i18n="privacidad_titulo">Privacidad</button> · <span data-i18n="pie_licencia">Código MIT · Textos CC BY 4.0</span></p>
   </footer>
 
