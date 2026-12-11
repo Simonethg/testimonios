@@ -173,10 +173,11 @@ h3 { font-size: 1rem; }
 .pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding-block: 1.25rem; margin-top: 2rem; font-size: .9375rem; color: var(--texto-suave); border-top: 1px solid var(--borde); }
 .pie__qr { display: flex; align-items: center; gap: 1rem; margin: 0; }
 /* El SVG ya trae su zona blanca de silencio (4 módulos) y mide 37 módulos: 111 px son 3 px por módulo, nítido en pantallas de 1x. */
-.pie__qr img { flex: none; width: 111px; height: 111px; background: #fff; border: 1px solid var(--borde); border-radius: 8px; }
+.pie__qr img { flex: none; width: 111px; height: 111px; background: #fff; border-radius: 4px; }
+/* Sin borde ni padding: el dibujo mide exactamente 111 px (3 px por módulo) y conserva sus 4 módulos de margen. */
 .pie__qr-texto { display: flex; flex-direction: column; gap: .2rem; line-height: 1.3; }
 .pie__qr-titulo { font-weight: 500; font-size: 1rem; color: var(--texto); }
-.pie__sitio { color: var(--texto); font-weight: 500; overflow-wrap: anywhere; }
+.pie__sitio { color: var(--texto); font-weight: 500; }
 .pie__handles { color: var(--texto-suave); }
 .pie__links { margin: 0; }
 .pie .enlace { font-size: inherit; }

@@ -3,7 +3,7 @@ import {
   cargarDatos, nombreCurso, paisesOrdenados, el, tarjetaMensaje,
 } from './comun.js';
 import { validarTestimonio, CURSO_OTRO, limpiarTexto } from './validar.js';
-import { crearArchivoURL, GUIA_URL, QR_POR_SITIO } from './config.js';
+import { crearArchivoURL, GUIA_URL } from './config.js';
 
 const $ = (id) => document.getElementById(id);
 let datos = null;
@@ -45,13 +45,6 @@ function pintarMuro() {
   $('vacio').hidden = n > 0;
   $('vacio-texto').textContent = t(vista.curso === 'todos' ? 'vacio_texto_todos' : 'vacio_texto');
   $('mensajes').replaceChildren(...lista.map((m, i) => tarjetaMensaje(m, datos, i)));
-}
-
-// El QR del pie apunta al muro del mismo sitio (AcademiaQA o SimonethG).
-function pintarQR() {
-  const sitio = QR_POR_SITIO[document.documentElement.dataset.sitio] || QR_POR_SITIO.academiaqa;
-  $('qr-img').setAttribute('src', sitio.img);
-  $('qr-url').textContent = sitio.texto;
 }
 
 /* ---------- Formulario (diálogo) ---------- */
@@ -198,7 +191,6 @@ function pintarTema() { $('boton-tema').setAttribute('aria-pressed', String(tema
 function pintarTodo() {
   pintarCursos();
   pintarMuro();
-  pintarQR();
   pintarSelectsForm();
   pintarTema();
   document.querySelectorAll('[data-idioma]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.idioma === estado.idioma)));
