@@ -132,17 +132,17 @@ h3 { font-size: 1rem; }
 .boton-curso { font: inherit; font-size: .95rem; color: var(--texto-suave); background: transparent; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: .55rem .75rem .5rem; min-height: 44px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: .45rem; border-radius: 4px 4px 0 0; }
 .boton-curso:hover { color: var(--texto); background: var(--superficie-2); }
 .boton-curso[aria-pressed='true'] { color: var(--texto); font-weight: 500; border-bottom-color: var(--primario); }
-.boton-curso__n { font-size: .75rem; font-weight: 500; line-height: 1; padding: .2rem .45rem; border-radius: 999px; background: var(--superficie-2); color: var(--texto); border: 1px solid var(--borde); }
+.boton-curso__n { font-size: .8125rem; font-weight: 500; line-height: 1; padding: .2rem .45rem; border-radius: 999px; background: var(--superficie-2); color: var(--texto); border: 1px solid var(--borde); }
 
 /* ---------- Muro ---------- */
 .muro-zona { display: flex; flex-direction: column; }
 .muro-zona:focus { outline: none; }
 .conteo { font-family: var(--fuente-texto); font-size: .875rem; font-weight: 400; color: var(--texto-suave); margin: 0; padding-bottom: .6rem; }
-.muro-grilla { position: relative; padding: 4px; margin: -4px; display: flex; flex-direction: column; }
+.muro-grilla { position: relative; padding: 4px; margin: -4px; }
 .tarjetas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; align-items: stretch; }
 
 /* Tarjeta: se lee como una entrada de revisión aprobada */
-.tarjeta { --tono: var(--tono-0); --tono-fondo: var(--tono-0-fondo); --tono-borde: var(--tono-0-borde); position: relative; background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; box-shadow: var(--sombra), inset 0 3px 0 var(--tono); padding: 1.1rem 1rem .85rem; display: flex; flex-direction: column; gap: .75rem; animation: aparecer .3s ease both; animation-delay: calc(var(--orden, 0) * 40ms); }
+.tarjeta { --tono: var(--tono-0); --tono-fondo: var(--tono-0-fondo); --tono-borde: var(--tono-0-borde); position: relative; background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; box-shadow: var(--sombra), inset 0 3px 0 var(--tono); padding: 1.1rem 1rem .85rem; display: flex; flex-direction: column; gap: .75rem; animation: aparecer .3s ease both; animation-delay: min(calc(var(--orden, 0) * 40ms), 400ms); }
 .tarjeta[data-tono='1'] { --tono: var(--tono-1); --tono-fondo: var(--tono-1-fondo); --tono-borde: var(--tono-1-borde); }
 .tarjeta[data-tono='2'] { --tono: var(--tono-2); --tono-fondo: var(--tono-2-fondo); --tono-borde: var(--tono-2-borde); }
 .tarjeta[data-tono='3'] { --tono: var(--tono-3); --tono-fondo: var(--tono-3-fondo); --tono-borde: var(--tono-3-borde); }
@@ -150,16 +150,16 @@ h3 { font-size: 1rem; }
 .tarjeta__avatar { flex: none; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; font-size: .9rem; background: var(--tono-fondo); color: var(--tono); border: 1px solid var(--tono-borde); }
 .tarjeta__autor { min-width: 0; flex: 1; }
 .tarjeta__nombre { margin: 0; font-weight: 500; font-size: .95rem; line-height: 1.25; overflow-wrap: anywhere; }
-.tarjeta__rol { margin: 0; font-size: .8125rem; color: var(--texto-suave); line-height: 1.25; overflow-wrap: anywhere; }
-.estado-aprobado { flex: none; display: inline-flex; align-items: center; gap: .25rem; font-size: .75rem; font-weight: 500; line-height: 1; padding: .3rem .5rem .3rem .4rem; border-radius: 999px; color: var(--ok); background: var(--ok-fondo); border: 1px solid var(--ok-borde); }
+.tarjeta__rol { margin: 0; font-size: .875rem; color: var(--texto-suave); line-height: 1.25; overflow-wrap: anywhere; }
+.estado-aprobado { flex: none; display: inline-flex; align-items: center; gap: .25rem; font-size: .8125rem; font-weight: 500; line-height: 1; padding: .3rem .5rem .3rem .4rem; border-radius: 999px; color: var(--ok); background: var(--ok-fondo); border: 1px solid var(--ok-borde); }
 .estado-aprobado svg { display: block; }
 .tarjeta__mensaje { margin: 0; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
 .tarjeta__mensaje p { margin: 0; }
 .tarjeta__etiquetas { margin: auto 0 0; padding: .7rem 0 0; border-top: 1px solid var(--borde); list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
-.etiqueta { display: inline-flex; align-items: center; gap: .35rem; font-size: .75rem; font-weight: 500; line-height: 1; padding: .3rem .55rem; border-radius: 999px; border: 1px solid var(--borde); color: var(--texto); background: var(--superficie-2); }
+.etiqueta { display: inline-flex; align-items: center; gap: .35rem; font-size: .8125rem; font-weight: 500; line-height: 1; padding: .3rem .55rem; border-radius: 999px; border: 1px solid var(--borde); color: var(--texto); background: var(--superficie-2); }
 .etiqueta--curso { color: var(--tono); background: var(--tono-fondo); border-color: var(--tono-borde); }
 .etiqueta--curso::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.tarjeta__fecha { margin-left: auto; font-size: .75rem; color: var(--texto-suave); white-space: nowrap; }
+.tarjeta__fecha { margin-left: auto; font-size: .8125rem; color: var(--texto-suave); white-space: nowrap; }
 @keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* Estado vacío */
@@ -168,26 +168,19 @@ h3 { font-size: 1rem; }
 .vacio__titulo { font-family: var(--fuente-titulo); font-size: 1.1rem; font-weight: 700; margin: 0 0 .15rem; }
 .vacio__texto { margin: 0; color: var(--texto-suave); }
 
-.paginacion { display: flex; align-items: center; justify-content: center; gap: .75rem; padding-top: .8rem; }
-.paginacion__texto { margin: 0; font-size: .875rem; color: var(--texto-suave); min-width: 7ch; text-align: center; }
 
-/* ---------- Pie ---------- */
-.pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: .7rem; margin-top: .8rem; font-size: .8125rem; color: var(--texto-suave); border-top: 1px solid var(--borde); }
-.pie__qr { display: flex; align-items: center; gap: .6rem; color: var(--texto-suave); text-decoration: none; }
-.pie__qr img { background: #fff; border-radius: 4px; padding: 2px; }
-.pie__handles { display: flex; flex-direction: column; line-height: 1.25; }
-.pie__handles > span:first-child { font-weight: 500; color: var(--texto); }
-.pie__sitio { text-decoration: underline; text-underline-offset: .18em; }
+/* ---------- Pie: QR para dejar un mensaje ---------- */
+.pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding-block: 1.25rem; margin-top: 2rem; font-size: .9375rem; color: var(--texto-suave); border-top: 1px solid var(--borde); }
+.pie__qr { display: flex; align-items: center; gap: 1rem; margin: 0; }
+/* El SVG ya trae su zona blanca de silencio (4 módulos) y mide 37 módulos: 111 px son 3 px por módulo, nítido en pantallas de 1x. */
+.pie__qr img { flex: none; width: 111px; height: 111px; background: #fff; border-radius: 4px; }
+/* Sin borde ni padding: el dibujo mide exactamente 111 px (3 px por módulo) y conserva sus 4 módulos de margen. */
+.pie__qr-texto { display: flex; flex-direction: column; gap: .2rem; line-height: 1.3; }
+.pie__qr-titulo { font-weight: 500; font-size: 1rem; color: var(--texto); }
+.pie__sitio { color: var(--texto); font-weight: 500; }
+.pie__handles { color: var(--texto-suave); }
 .pie__links { margin: 0; }
 .pie .enlace { font-size: inherit; }
-
-/* ---------- Una sola pantalla ---------- */
-@media (min-height: 560px) and (min-width: 340px) {
-  body.muro { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
-  body.muro .principal { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  body.muro .muro-zona { flex: 1; min-height: 0; }
-  body.muro .muro-grilla { flex: 1; min-height: 0; overflow: auto; }
-}
 
 /* ---------- Ventanas ---------- */
 .dialogo { width: min(680px, 100% - 1.5rem); max-height: calc(100dvh - 2rem); border: 1px solid var(--borde); border-radius: 10px; padding: 1.25rem 1.4rem; background: var(--superficie); color: var(--texto); box-shadow: var(--sombra-dialogo); }
@@ -236,11 +229,10 @@ select[aria-invalid='true'], input[aria-invalid='true'], textarea[aria-invalid='
   .conteo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
   .titulo { font-size: 1.6rem; }
   .tarjeta { padding: .95rem .85rem .7rem; gap: .6rem; }
-  .tarjeta__mensaje { font-size: .95rem; line-height: 1.5; }
-  .pie { gap: .3rem 1rem; }
+  .tarjeta__mensaje { font-size: 1rem; line-height: 1.5; }
   .tarjetas { grid-template-columns: 1fr; gap: .75rem; }
-  .pie { justify-content: center; text-align: center; margin-top: .4rem; padding-block: .5rem; }
-  .pie__qr img { width: 32px; height: 32px; }
+  .pie { justify-content: center; margin-top: 1.5rem; padding-block: 1rem; }
+  .pie__links { text-align: center; }
   .dialogo { padding: 1rem; }
 }
 
@@ -358,13 +350,16 @@ body.embed { background: var(--fondo); }
   background: #ff7900; border-radius: 3px;
 }
 
-:root[data-sitio='simonethg'] .portada { align-items: center; }
-:root[data-sitio='simonethg'] .portada__personaje {
-  display: block; flex: none; width: min(185px, 42vw); aspect-ratio: 640 / 932;
-  background: url('../img/personaje-brazos-cruzados.webp') center / contain no-repeat;
-  order: 5;
+/* Portada compacta: título, botón y personaje en una sola franja, sin hueco blanco. */
+:root[data-sitio='simonethg'] .portada {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
+  gap: .5rem 1.5rem; padding-block: .9rem 1rem;
 }
-:root[data-sitio='simonethg'] .portada .boton { order: 4; }
+:root[data-sitio='simonethg'] .portada__texto { gap: .3rem; }
+:root[data-sitio='simonethg'] .portada__personaje {
+  display: block; width: 104px; aspect-ratio: 640 / 932;
+  background: url('../img/personaje-brazos-cruzados.webp') center / contain no-repeat;
+}
 :root[data-sitio='simonethg'] .tarjeta { border: 2px solid var(--texto); border-radius: 18px; box-shadow: none; }
 :root[data-sitio='simonethg'] .tarjeta__avatar { border-radius: 10px; }
 :root[data-sitio='simonethg'] .vacio { border: 2px dashed var(--borde-control); border-radius: 18px; }
@@ -374,9 +369,37 @@ body.embed { background: var(--fondo); }
 }
 :root[data-sitio='simonethg'] .vacio__icono { display: none; }
 :root[data-sitio='simonethg'] .dialogo { border: 2px solid var(--texto); border-radius: 18px; }
+
+/* Texto legible: Jura es una fuente de ojo chico, así que se sube la escala. Cuerpo 18 px, nada por debajo de 15 px. */
+:root[data-sitio='simonethg'] .titulo { font-size: clamp(2rem, 3.4vw, 2.75rem); }
+:root[data-sitio='simonethg'] .titulo::after { height: 5px; margin-top: 8px; }
+:root[data-sitio='simonethg'] .bajada { font-size: 1.1875rem; line-height: 1.4; max-width: 56ch; }
+:root[data-sitio='simonethg'] .boton-curso { font-size: 1.0625rem; font-weight: 600; }
+:root[data-sitio='simonethg'] .boton-curso__n { font-size: .9375rem; padding: .2rem .5rem; }
+:root[data-sitio='simonethg'] .conteo { font-size: 1rem; }
+:root[data-sitio='simonethg'] .boton-chico { font-size: 1rem; min-height: 40px; }
+:root[data-sitio='simonethg'] .tarjetas { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+:root[data-sitio='simonethg'] .tarjeta { padding: 1.25rem 1.25rem 1rem; gap: .9rem; }
+:root[data-sitio='simonethg'] .tarjeta__avatar { width: 40px; height: 40px; font-size: 1.1rem; font-family: var(--fuente-titulo); }
+:root[data-sitio='simonethg'] .tarjeta__nombre { font-family: var(--fuente-titulo); font-weight: 700; font-size: 1.25rem; line-height: 1.15; }
+:root[data-sitio='simonethg'] .tarjeta__rol { font-size: 1rem; }
+:root[data-sitio='simonethg'] .estado-aprobado { font-size: .9375rem; }
+:root[data-sitio='simonethg'] .tarjeta__mensaje { font-size: 1.125rem; line-height: 1.55; }
+:root[data-sitio='simonethg'] .etiqueta, :root[data-sitio='simonethg'] .tarjeta__fecha { font-size: .9375rem; }
+:root[data-sitio='simonethg'] .pie { font-size: 1rem; }
+:root[data-sitio='simonethg'] .pie__qr-titulo { font-family: var(--fuente-titulo); font-weight: 700; font-size: 1.15rem; }
 :root[data-sitio='simonethg'] .pie { border-top: 2px solid var(--texto); }
 @media (max-width: 640px) {
-  :root[data-sitio='simonethg'] .portada__personaje { width: 110px; }
+  :root[data-sitio='simonethg'] .portada { grid-template-columns: minmax(0, 1fr) auto; padding-block: .7rem .8rem; }
+  :root[data-sitio='simonethg'] .portada__texto { grid-column: 1; grid-row: 1; }
+  :root[data-sitio='simonethg'] .portada__personaje { grid-column: 2; grid-row: 1; width: 76px; }
+  :root[data-sitio='simonethg'] .portada .boton { grid-column: 1 / -1; grid-row: 2; }
+  :root[data-sitio='simonethg'] .titulo { font-size: 1.85rem; }
+  :root[data-sitio='simonethg'] .bajada { font-size: 1.0625rem; }
+  :root[data-sitio='simonethg'] .tarjetas { grid-template-columns: 1fr; gap: 1rem; }
+  :root[data-sitio='simonethg'] .tarjeta { padding: 1.05rem 1rem .85rem; }
+  :root[data-sitio='simonethg'] .tarjeta__mensaje { font-size: 1.0625rem; }
+  :root[data-sitio='simonethg'] .boton-curso { font-size: 1rem; }
   :root[data-sitio='simonethg'] .marca__sg { font-size: 1.15rem; }
 }
 @media (prefers-reduced-motion: reduce) {
