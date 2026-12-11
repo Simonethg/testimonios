@@ -7,7 +7,7 @@ import { crearArchivoURL, GUIA_URL } from './config.js';
 
 const $ = (id) => document.getElementById(id);
 let datos = null;
-const vista = { curso: 'todos', inicio: 0, fin: 0, historial: [] };
+const vista = { curso: 'todos' };
 
 const delCurso = () => datos.mensajes.filter((m) => vista.curso === 'todos' || m.curso === vista.curso);
 
@@ -27,7 +27,6 @@ function pintarCursos() {
 
 function elegirCurso(id) {
   vista.curso = id;
-  reiniciarPaginas();
   pintarCursos();
   pintarMuro();
   const url = new URL(window.location.href);
@@ -35,49 +34,17 @@ function elegirCurso(id) {
   window.history.replaceState(null, '', url);
 }
 
-/* ---------- Muro: entra en la pantalla y se pagina ---------- */
-function reiniciarPaginas() { vista.inicio = 0; vista.historial = []; }
-
+/* ---------- Muro: todas las tarjetas, la página se desplaza ---------- */
+// Se pintan todos los mensajes del curso elegido. Lo que no entra en la pantalla se ve
+// desplazando la página (rueda, dedo o teclado): no hay páginas que escondan mensajes.
 function pintarMuro() {
   const lista = delCurso();
   const n = lista.length;
   $('conteo').textContent = n ? `${n} ${n === 1 ? t('mensajes_uno') : t('mensajes_varios')}` : '';
   $('titulo-muro').hidden = n === 0;
-  const ul = $('mensajes');
-  ul.replaceChildren();
   $('vacio').hidden = n > 0;
   $('vacio-texto').textContent = t(vista.curso === 'todos' ? 'vacio_texto_todos' : 'vacio_texto');
-  if (!n) { $('paginacion').hidden = true; return; }
-
-  // Suma tarjetas mientras entren en el alto disponible; como mínimo, una.
-  // La paginación se muestra antes de medir, para que el alto sea el final.
-  $('paginacion').hidden = false;
-  const muro = $('muro');
-  let fin = vista.inicio;
-  while (fin < n) {
-    const tarjeta = tarjetaMensaje(lista[fin], datos, fin - vista.inicio);
-    ul.append(tarjeta);
-    if (fin > vista.inicio && muro.scrollHeight > muro.clientHeight + 1) { tarjeta.remove(); break; }
-    fin += 1;
-  }
-  vista.fin = fin;
-  const hayMas = fin < n;
-  $('paginacion').hidden = vista.inicio === 0 && !hayMas;
-  $('pagina-anterior').disabled = vista.inicio === 0;
-  $('pagina-siguiente').disabled = !hayMas;
-  $('pagina-texto').textContent = `${vista.inicio + 1}–${fin} ${t('de')} ${n}`;
-}
-
-function paginaSiguiente() {
-  if (vista.fin >= delCurso().length) return;
-  vista.historial.push(vista.inicio);
-  vista.inicio = vista.fin;
-  pintarMuro();
-}
-function paginaAnterior() {
-  if (!vista.historial.length) return;
-  vista.inicio = vista.historial.pop();
-  pintarMuro();
+  $('mensajes').replaceChildren(...lista.map((m, i) => tarjetaMensaje(m, datos, i)));
 }
 
 /* ---------- Formulario (diálogo) ---------- */
@@ -245,16 +212,19 @@ async function iniciar() {
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
   pintarTodo();
 
-  $('pagina-siguiente').addEventListener('click', paginaSiguiente);
-  $('pagina-anterior').addEventListener('click', paginaAnterior);
   $('boton-tema').addEventListener('click', () => { aplicarTema(temaActual() === 'oscuro' ? 'claro' : 'oscuro'); pintarTema(); });
   document.querySelectorAll('[data-idioma]').forEach((b) => b.addEventListener('click', async () => { await cargarIdioma(b.dataset.idioma); pintarTodo(); }));
   $('f-mensaje').addEventListener('input', (e) => { $('f-restantes').textContent = String(280 - [...e.target.value].length); });
   $('f-curso').addEventListener('change', mostrarOtro);
   $('formulario').addEventListener('submit', armarEntrada);
   $('boton-copiar').addEventListener('click', copiar);
-  let espera;
-  window.addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { reiniciarPaginas(); pintarMuro(); }, 150); });
+  // Con el QR del pie (?dejar=1) se abre directo «¿Cómo dejo mi mensaje?».
+  if (estado.params.get('dejar') === '1') {
+    abrirDialogo('dialogo-como', $('boton-dejar'));
+    const url = new URL(window.location.href);
+    url.searchParams.delete('dejar');
+    window.history.replaceState(null, '', url);
+  }
 }
 
 iniciar();
