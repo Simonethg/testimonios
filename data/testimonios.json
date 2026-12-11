@@ -11,6 +11,17 @@
     "consentimiento_publicar": true
   },
   {
+    "id": "2026-12-03-mica-j",
+    "curso": "testingai-vivo",
+    "cohorte": "2026-10",
+    "fecha": "2026-12-03",
+    "nombre_visible": "Mica J.",
+    "rol": "QA Engineer",
+    "pais": "AR",
+    "mensaje": "Muchas gracias a Simoneth y a Academia QA por tan formativo y fundante curso. Pude implementar varios de los contenidos en mi actual trabajo y siento que me sumó muchísimo para seguir profundizando en mi carrera profesional. Un plus: las clases fueron amenas acorde al horario :)",
+    "consentimiento_publicar": true
+  },
+  {
     "id": "2026-12-02-agus-t",
     "curso": "otro",
     "cohorte": "general",
