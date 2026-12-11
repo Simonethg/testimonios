@@ -1,4 +1,5 @@
-import { publicables, CURSO_OTRO } from './validar.js';
+const VERSIONES_I18N = {"en":"1deb5b7dfe","es":"a3bf61d437"};
+import { publicables, CURSO_OTRO } from './validar.js?v=43776f92f5';
 
 const IDIOMAS = ['es', 'en'];
 const params = new URLSearchParams(window.location.search);
@@ -26,7 +27,7 @@ async function leerJSON(ruta) {
 
 export async function cargarIdioma(idioma) {
   estado.idioma = IDIOMAS.includes(idioma) ? idioma : 'es';
-  textos = await leerJSON(`i18n/${estado.idioma}.json`);
+  textos = await leerJSON(`i18n/${estado.idioma}.json?v=${VERSIONES_I18N[estado.idioma] || VERSIONES_I18N.es}`);
   document.documentElement.lang = estado.idioma;
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.setAttribute('alt', t(el.dataset.i18nAlt)); });
@@ -62,7 +63,7 @@ export function formatearFecha(iso, opciones = { day: 'numeric', month: 'short' 
 /** Carga cursos o eventos (data/cursos.json), países y mensajes publicados. */
 export async function cargarDatos() {
   const [cursos, paises, reales] = await Promise.all([
-    leerJSON('data/cursos.json'), leerJSON('data/paises.json'), leerJSON('data/testimonios.json'),
+    leerJSON('data/cursos.json?v=228f0678dd'), leerJSON('data/paises.json?v=2c310cac8e'), leerJSON('data/testimonios.json?v=4c1c6b0220'),
   ]);
   const lista = Array.isArray(reales) ? reales : [];
   const ctx = { cursos: cursos.map((c) => c.id), paises };
