@@ -1,5 +1,16 @@
 [
   {
+    "id": "2026-12-13-gali-s",
+    "curso": "testingai-vivo",
+    "cohorte": "2026-10",
+    "fecha": "2026-12-13",
+    "nombre_visible": "Gali S.",
+    "rol": "QA Analyst",
+    "pais": "AR",
+    "mensaje": "Estoy muy contenta de haber formado parte del curso y de llevarme herramientas de IA para QA. Muy satisfecha con el contenido y agradecida con Simo por compartirnos sus conocimientos y experiencias, que aportan valor a nuestro rol. El enfoque práctico fue excelente!",
+    "consentimiento_publicar": true
+  },
+  {
     "id": "2026-12-10-daii",
     "curso": "testingai-vivo",
     "cohorte": "2026-10",
