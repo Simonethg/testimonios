@@ -1,5 +1,27 @@
 [
   {
+    "id": "2026-12-14-arianesomoza",
+    "curso": "testingai-vivo",
+    "cohorte": "2026-10",
+    "fecha": "2026-12-14",
+    "nombre_visible": "Ariane",
+    "rol": "Estudiante Ing. Sistemas",
+    "pais": "BO",
+    "mensaje": "TestingAI amplió mi perspectiva sobre QA y me mostró cómo integrar la inteligencia artificial en el testing. Me llevo herramientas, nuevos conocimientos y una mirada más crítica sobre la calidad del software, además de motivación para seguir aprendiendo y creciendo en tecnología",
+    "consentimiento_publicar": true
+  },
+  {
+    "id": "2026-12-14-german-lunak",
+    "curso": "testingai-vivo",
+    "cohorte": "2026-10",
+    "fecha": "2026-12-14",
+    "nombre_visible": "Germán Luñak",
+    "rol": "QA Automation",
+    "pais": "AR",
+    "mensaje": "Un curso excelente y muy bien estructurado. Tanto el contenido como las prácticas superaron mis expectativas iniciales. Muchas gracias a Simoneth G. y a todo el equipo de Academia QA x compartir este conocimiento con tanta dedicación y a contribuir con mi crecimiento profesional",
+    "consentimiento_publicar": true
+  },
+  {
     "id": "2026-12-13-gali-s",
     "curso": "testingai-vivo",
     "cohorte": "2026-10",
@@ -8,6 +30,17 @@
     "rol": "QA Analyst",
     "pais": "AR",
     "mensaje": "Estoy muy contenta de haber formado parte del curso y de llevarme herramientas de IA para QA. Muy satisfecha con el contenido y agradecida con Simo por compartirnos sus conocimientos y experiencias, que aportan valor a nuestro rol. El enfoque práctico fue excelente!",
+    "consentimiento_publicar": true
+  },
+  {
+    "id": "2026-12-13-valeria",
+    "curso": "testingai-vivo",
+    "cohorte": "2026-10",
+    "fecha": "2026-12-13",
+    "nombre_visible": "Valeria Belén Cerpa Salas",
+    "rol": "Rising Software Engineer",
+    "pais": "PE",
+    "mensaje": "Muy buenas las lecciones. Agradezco profundamente esta oportunidad de aprendizaje.",
     "consentimiento_publicar": true
   },
   {

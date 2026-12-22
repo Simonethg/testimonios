@@ -1,7 +1,7 @@
 import {
   estado, t, iniciarIdioma, cargarIdioma, temaActual, aplicarTema,
   cargarDatos, nombreCurso, paisesOrdenados, el, tarjetaMensaje,
-} from './comun.js?v=76b9222b13';
+} from './comun.js?v=1c3e8877cf';
 import { validarTestimonio, CURSO_OTRO, limpiarTexto } from './validar.js?v=43776f92f5';
 import { crearArchivoURL, GUIA_URL } from './config.js?v=34fcce781c';
 
