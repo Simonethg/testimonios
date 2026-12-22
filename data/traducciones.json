@@ -1,0 +1,168 @@
+{
+  "_nota": "Traducciones de los mensajes del muro para simonethg.com/testimonios (pt, en, de). Los archivos originales de data/testimonios/ no se tocan. Si un mensaje nuevo no tiene traducción acá, se muestra el texto original.",
+  "mensajes": {
+    "2026-12-02-agus-t": {
+      "pt": {
+        "mensaje": "Agradeço à AcademiaQA e à SimonethG pelo incentivo para continuar crescendo"
+      },
+      "en": {
+        "mensaje": "Thanks to AcademiaQA and SimonethG for the push to keep growing"
+      },
+      "de": {
+        "mensaje": "Danke an AcademiaQA und SimonethG für den Anstoß, weiter zu wachsen"
+      }
+    },
+    "2026-12-02-ana-m": {
+      "pt": {
+        "mensaje": "Muito obrigada, Simoneth Gomez Fernandez e Matías Panusopulos, por todo o conhecimento valioso que compartilharam conosco e pelo acompanhamento diário.",
+        "rol": "Tester QA"
+      },
+      "en": {
+        "mensaje": "Thank you very much, Simoneth Gomez Fernandez and Matías Panusopulos, for all the valuable knowledge you shared with us and for supporting us day after day.",
+        "rol": "QA Tester"
+      },
+      "de": {
+        "mensaje": "Vielen Dank, Simoneth Gomez Fernandez und Matías Panusopulos, für das ganze wertvolle Wissen, das ihr mit uns geteilt habt, und für die Begleitung Tag für Tag.",
+        "rol": "QA-Testerin"
+      }
+    },
+    "2026-12-02-andrea-p": {
+      "pt": {
+        "mensaje": "Os cursos da Academia QA me ajudaram a começar no mundo de TI e a conseguir meu primeiro trabalho nessa área.",
+        "rol": "QA Manual Engineer"
+      },
+      "en": {
+        "mensaje": "The Academia QA courses helped me get started in the IT world and land my first job in this field.",
+        "rol": "QA Manual Engineer"
+      },
+      "de": {
+        "mensaje": "Die Kurse von Academia QA haben mir geholfen, in die IT-Welt einzusteigen und meinen ersten Job in diesem Bereich zu bekommen.",
+        "rol": "QA Manual Engineer"
+      }
+    },
+    "2026-12-02-carolina-a": {
+      "pt": {
+        "mensaje": "Muito grata à Simoneth G. e a toda a equipe da academia pelas informações tão valiosas que recebi, pela orientação profissional e pelo acompanhamento acolhedor. Sei que não é um caminho fácil, mas fazem você sentir que não está sozinho(a) nisso.",
+        "rol": "Estudante"
+      },
+      "en": {
+        "mensaje": "Very grateful to Simoneth G. and the whole academy team for the valuable information I received, their professional guidance and their warm support. I know it is not an easy path, but they make you feel that you are not alone in this.",
+        "rol": "Student"
+      },
+      "de": {
+        "mensaje": "Ich bin Simoneth G. und dem ganzen Team der Akademie sehr dankbar für die wertvollen Informationen, die ich erhalten habe, für die berufliche Orientierung und die herzliche Begleitung. Ich weiß, dass es kein einfacher Weg ist, aber sie geben einem das Gefühl, damit nicht allein zu sein.",
+        "rol": "Studentin"
+      }
+    },
+    "2026-12-03-dax-kenji-tellez-duran": {
+      "pt": {
+        "mensaje": "Levo comigo uma forma prática de testar com IA: planejar casos, automatizar com agentes e auditar o que a IA gera, tudo em repositórios reais com Pull Requests. Revisei o curso duas vezes e cada aula me deixou algo útil para o meu trabalho.",
+        "rol": "Analista de BI"
+      },
+      "en": {
+        "mensaje": "I’m taking away a practical way to test with AI: planning test cases, automating with agents and auditing what the AI generates, all in real repos with Pull Requests. I went through it twice, and every class left me something useful for my work.",
+        "rol": "BI Analyst"
+      },
+      "de": {
+        "mensaje": "Ich nehme eine praktische Art mit, mit KI zu testen: Testfälle planen, mit Agenten automatisieren und prüfen, was die KI erzeugt, alles in echten Repos mit Pull Requests. Ich habe den Kurs zweimal wiederholt, und jede Stunde hat mir etwas Nützliches für meine Arbeit mitgegeben.",
+        "rol": "BI-Analyst"
+      }
+    },
+    "2026-12-03-mica-j": {
+      "pt": {
+        "mensaje": "Muito obrigada à Simoneth e à Academia QA por um curso tão formativo e fundamental. Consegui aplicar vários dos conteúdos no meu trabalho atual e sinto que me ajudou muitíssimo a continuar me aprofundando na minha carreira profissional. Um plus: as aulas foram agradáveis e no horário certo :)",
+        "rol": "QA Engineer"
+      },
+      "en": {
+        "mensaje": "Many thanks to Simoneth and Academia QA for such an educational and foundational course. I was able to apply several of the topics in my current job, and I feel it helped me a lot to keep going deeper in my professional career. A plus: the classes were enjoyable and fit the schedule :)",
+        "rol": "QA Engineer"
+      },
+      "de": {
+        "mensaje": "Vielen Dank an Simoneth und Academia QA für einen so lehrreichen und grundlegenden Kurs. Ich konnte mehrere Inhalte in meiner aktuellen Arbeit umsetzen und habe das Gefühl, dass er mir sehr geholfen hat, meine berufliche Laufbahn weiter zu vertiefen. Ein Plus: Die Stunden waren angenehm und passten gut zur Uhrzeit :)",
+        "rol": "QA Engineer"
+      }
+    },
+    "2026-12-10-daii": {
+      "pt": {
+        "mensaje": "Quero agradecer imensamente à AcademiaQA e à Simoneth Gómez pela capacitação de TestingAI. Foi uma experiência muito enriquecedora, com conteúdos atualizados, uma abordagem muito prática e acompanhamento constante durante todo o curso.",
+        "rol": "QA"
+      },
+      "en": {
+        "mensaje": "I want to thank AcademiaQA and Simoneth Gómez enormously for the TestingAI training. It was a super enriching experience, with up-to-date content, a very practical approach and constant support throughout the course.",
+        "rol": "QA"
+      },
+      "de": {
+        "mensaje": "Ich möchte AcademiaQA und Simoneth Gómez sehr für die TestingAI-Schulung danken. Es war eine äußerst bereichernde Erfahrung, mit aktuellen Inhalten, einem sehr praktischen Ansatz und ständiger Begleitung während des gesamten Kurses.",
+        "rol": "QA"
+      }
+    },
+    "2026-12-13-gali-s": {
+      "pt": {
+        "mensaje": "Estou muito feliz por ter feito parte do curso e por levar comigo ferramentas de IA para QA. Muito satisfeita com o conteúdo e grata à Simo por compartilhar conosco seus conhecimentos e experiências, que agregam valor ao nosso papel. A abordagem prática foi excelente!",
+        "rol": "QA Analyst"
+      },
+      "en": {
+        "mensaje": "I’m very happy to have been part of the course and to take away AI tools for QA. Very satisfied with the content and grateful to Simo for sharing her knowledge and experience with us, which add value to our role. The practical approach was excellent!",
+        "rol": "QA Analyst"
+      },
+      "de": {
+        "mensaje": "Ich freue mich sehr, Teil des Kurses gewesen zu sein und KI-Werkzeuge für QA mitzunehmen. Ich bin sehr zufrieden mit dem Inhalt und dankbar, dass Simo ihr Wissen und ihre Erfahrungen mit uns geteilt hat, die unserer Rolle einen Mehrwert geben. Der praktische Ansatz war ausgezeichnet!",
+        "rol": "QA Analyst"
+      }
+    },
+    "2026-12-13-valeria": {
+      "pt": {
+        "mensaje": "As aulas foram muito boas. Agradeço profundamente esta oportunidade de aprendizado.",
+        "rol": "Rising Software Engineer"
+      },
+      "en": {
+        "mensaje": "The lessons were very good. I deeply appreciate this learning opportunity.",
+        "rol": "Rising Software Engineer"
+      },
+      "de": {
+        "mensaje": "Die Lektionen waren sehr gut. Ich bin sehr dankbar für diese Lernmöglichkeit.",
+        "rol": "Rising Software Engineer"
+      }
+    },
+    "2026-12-14-arianesomoza": {
+      "pt": {
+        "mensaje": "O TestingAI ampliou minha perspectiva sobre QA e me mostrou como integrar a inteligência artificial nos testes. Levo comigo ferramentas, novos conhecimentos e um olhar mais crítico sobre a qualidade do software, além de motivação para continuar aprendendo e crescendo em tecnologia.",
+        "rol": "Estudante de Eng. de Sistemas"
+      },
+      "en": {
+        "mensaje": "TestingAI broadened my perspective on QA and showed me how to integrate artificial intelligence into testing. I’m taking away tools, new knowledge and a more critical view of software quality, as well as motivation to keep learning and growing in tech.",
+        "rol": "Systems Engineering Student"
+      },
+      "de": {
+        "mensaje": "TestingAI hat meine Sicht auf QA erweitert und mir gezeigt, wie man künstliche Intelligenz ins Testing integriert. Ich nehme Werkzeuge, neues Wissen und einen kritischeren Blick auf Softwarequalität mit, außerdem die Motivation, in der Technologie weiterzulernen und zu wachsen.",
+        "rol": "Studium der Systemtechnik"
+      }
+    },
+    "2026-12-14-german-lunak": {
+      "pt": {
+        "mensaje": "Um curso excelente e muito bem estruturado. Tanto o conteúdo quanto as práticas superaram minhas expectativas iniciais. Muito obrigado à Simoneth G. e a toda a equipe da Academia QA por compartilhar esse conhecimento com tanta dedicação e por contribuir para o meu crescimento profissional.",
+        "rol": "QA Automation"
+      },
+      "en": {
+        "mensaje": "An excellent and very well-structured course. Both the content and the hands-on practice exceeded my initial expectations. Many thanks to Simoneth G. and the whole Academia QA team for sharing this knowledge with such dedication and for contributing to my professional growth.",
+        "rol": "QA Automation"
+      },
+      "de": {
+        "mensaje": "Ein ausgezeichneter und sehr gut strukturierter Kurs. Sowohl der Inhalt als auch die praktischen Übungen haben meine anfänglichen Erwartungen übertroffen. Vielen Dank an Simoneth G. und das ganze Team von Academia QA, dass sie dieses Wissen mit so viel Engagement geteilt und zu meinem beruflichen Wachstum beigetragen haben.",
+        "rol": "QA Automation"
+      }
+    }
+  },
+  "curso_otro": {
+    "20 días de QA": {
+      "pt": "20 dias de QA",
+      "en": "20 days of QA",
+      "de": "20 Tage QA"
+    },
+    "Cursos de AcademiaQA": {
+      "pt": "Cursos da AcademiaQA",
+      "en": "AcademiaQA courses",
+      "de": "Kurse von AcademiaQA"
+    }
+  }
+}

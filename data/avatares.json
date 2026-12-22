@@ -1,0 +1,8 @@
+{
+  "_nota": "Foto de perfil de GitHub de quien dejó el mensaje, solo en simonethg.com/testimonios. Se guarda una copia local en assets/img/avatares/ (la CSP no permite imágenes externas). Sin entrada, o si la imagen falla, se muestra la inicial. Las cuentas con identicon genérico (sin foto propia) no se incluyen.",
+  "2026-12-03-dax-kenji-tellez-duran": { "github": "Kenyi001", "foto": "assets/img/avatares/2026-12-03-dax-kenji-tellez-duran.webp" },
+  "2026-12-03-mica-j": { "github": "micaelajara", "foto": "assets/img/avatares/2026-12-03-mica-j.webp" },
+  "2026-12-13-valeria": { "github": "vcerpasalas", "foto": "assets/img/avatares/2026-12-13-valeria.webp" },
+  "2026-12-14-arianesomoza": { "github": "arianesomoza", "foto": "assets/img/avatares/2026-12-14-arianesomoza.webp" },
+  "2026-12-14-german-lunak": { "github": "germanluniak", "foto": "assets/img/avatares/2026-12-14-german-lunak.webp" }
+}

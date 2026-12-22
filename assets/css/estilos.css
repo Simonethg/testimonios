@@ -405,3 +405,52 @@ body.embed { background: var(--fondo); }
 @media (prefers-reduced-motion: reduce) {
   :root[data-sitio='simonethg'] .boton:hover, :root[data-sitio='simonethg'] .boton:active { transform: none; }
 }
+
+/* QA-79 · simonethg.com/testimonios: selector de idiomas solo con banderas (igual que el resto de simonethg.com) */
+.selector-banderas { display: none; }
+:root[data-sitio='simonethg'] .selector-banderas {
+  display: inline-flex; gap: 0; padding: 3px; border: 1px solid var(--borde-control); border-radius: 999px; background: var(--superficie);
+}
+:root[data-sitio='simonethg'] .selector-codigos { display: none; }
+.bandera-btn {
+  display: inline-grid; place-items: center; width: 38px; height: 32px; min-height: 32px; padding: 0;
+  border: 2px solid transparent; border-radius: 999px; background: transparent; cursor: pointer;
+}
+.bandera-btn .bandera { display: block; width: 24px; height: 16px; border-radius: 2.5px; }
+.bandera-btn:hover { background: var(--superficie-2); }
+.bandera-btn[aria-pressed='true'] { border-color: var(--texto); background: var(--superficie-2); }
+.bandera-btn:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+@media (max-width: 420px) { .bandera-btn { width: 34px; } .bandera-btn .bandera { width: 22px; height: 15px; } }
+
+/* QA-79 · enlace al repositorio de GitHub con los comentarios (solo simonethg.com/testimonios) */
+.enlace-repo { display: none; }
+:root[data-sitio='simonethg'] .enlace-repo { display: inline-flex; align-items: center; gap: .35rem; min-height: 24px; }
+.enlace-repo__icono { flex: none; }
+
+/* QA-79 · foto de perfil de GitHub en lugar de la inicial (solo simonethg.com/testimonios) */
+.tarjeta__avatar--foto { overflow: hidden; padding: 0; }
+.tarjeta__foto { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+/* QA-79 · header móvil de simonethg.com/testimonios: SimonethG, academiaQA, 4 banderas y tema entran sin recortes */
+@media (max-width: 480px) {
+  :root[data-sitio='simonethg'] .cabecera.contenedor { width: calc(100% - 1rem); gap: .3rem; }
+  :root[data-sitio='simonethg'] .marca { gap: .4rem; flex: none; }
+  :root[data-sitio='simonethg'] .marca__cobrand { gap: .4rem; flex: none; }
+  :root[data-sitio='simonethg'] .logo-cobrand { flex: none; height: 20px; }
+  :root[data-sitio='simonethg'] .marca__sep { height: 22px; }
+  :root[data-sitio='simonethg'] .controles { gap: .3rem; flex: none; }
+  :root[data-sitio='simonethg'] .selector-banderas { padding: 2px; }
+  :root[data-sitio='simonethg'] .bandera-btn { width: 31px; height: 30px; min-height: 30px; }
+  :root[data-sitio='simonethg'] .bandera-btn .bandera { width: 21px; height: 14px; }
+  :root[data-sitio='simonethg'] #boton-tema { min-width: 32px; padding-inline: .3rem; }
+}
+@media (max-width: 380px) {
+  :root[data-sitio='simonethg'] .cabecera.contenedor { width: calc(100% - .75rem); gap: .3rem; }
+  :root[data-sitio='simonethg'] .marca { gap: .3rem; }
+  :root[data-sitio='simonethg'] .marca__cobrand { gap: .3rem; }
+  :root[data-sitio='simonethg'] .marca__sg { font-size: 1.05rem; }
+  :root[data-sitio='simonethg'] .logo-cobrand { height: 19px; }
+  :root[data-sitio='simonethg'] .marca__sep { height: 20px; }
+  :root[data-sitio='simonethg'] .bandera-btn { width: 28px; height: 28px; min-height: 28px; }
+  :root[data-sitio='simonethg'] .bandera-btn .bandera { width: 20px; height: 13px; }
+}

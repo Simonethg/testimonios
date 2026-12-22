@@ -1,6 +1,6 @@
 // Widget para insertar en las landings con un iframe:
 // embed.html?curso=testingai-vivo&lang=es&tema=claro&max=6
-import { estado, iniciarIdioma, cargarDatos, tarjetaMensaje } from './comun.js?v=1c3e8877cf';
+import { estado, iniciarIdioma, cargarDatos, tarjetaMensaje } from './comun.js?v=fc1386df40';
 
 const $ = (id) => document.getElementById(id);
 

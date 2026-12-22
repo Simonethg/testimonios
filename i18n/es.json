@@ -56,5 +56,7 @@
   "form_error_pais": "Elige tu país.",
   "form_error_mensaje": "Escribe tu mensaje (entre 10 y 280 caracteres).",
   "form_error_consentimiento": "Para publicar, tienes que aceptar el consentimiento.",
-  "form_ayuda_github": "En GitHub, escribe un título corto como «Agrego mi mensaje al muro», deja marcada la opción «Create a new branch» y toca «Propose changes»."
+  "form_ayuda_github": "En GitHub, escribe un título corto como «Agrego mi mensaje al muro», deja marcada la opción «Create a new branch» y toca «Propose changes».",
+  "repo_github": "Ver comentarios en GitHub",
+  "repo_github_nueva": " (abre en una pestaña nueva)"
 }
