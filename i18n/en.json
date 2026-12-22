@@ -56,5 +56,7 @@
   "form_error_pais": "Pick your country.",
   "form_error_mensaje": "Write your message (10 to 280 characters).",
   "form_error_consentimiento": "To publish, you need to accept the consent.",
-  "form_ayuda_github": "On GitHub, write a short title like “Add my message to the wall”, keep “Create a new branch” selected and click “Propose changes”."
+  "form_ayuda_github": "On GitHub, write a short title like “Add my message to the wall”, keep “Create a new branch” selected and click “Propose changes”.",
+  "repo_github": "See comments on GitHub",
+  "repo_github_nueva": " (opens in a new tab)"
 }

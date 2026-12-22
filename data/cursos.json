@@ -2,8 +2,18 @@
   {
     "id": "testingai-vivo",
     "tipo": "curso",
-    "nombre": { "es": "TestingAI (en vivo)", "en": "TestingAI (live)" },
-    "nombre_corto": { "es": "TestingAI", "en": "TestingAI" },
+    "nombre": {
+      "es": "TestingAI (en vivo)",
+      "en": "TestingAI (live)",
+      "pt": "TestingAI (ao vivo)",
+      "de": "TestingAI (live)"
+    },
+    "nombre_corto": {
+      "es": "TestingAI",
+      "en": "TestingAI",
+      "pt": "TestingAI",
+      "de": "TestingAI"
+    },
     "cohorte_actual": "2026-10",
     "tono": 0,
     "url": "https://academiaqa.com/courses/testingai/"
@@ -11,8 +21,18 @@
   {
     "id": "carrera-qa-ia",
     "tipo": "curso",
-    "nombre": { "es": "Carrera QA con IA (asincrónica)", "en": "QA Career with AI (self-paced)" },
-    "nombre_corto": { "es": "Carrera QA con IA", "en": "QA Career with AI" },
+    "nombre": {
+      "es": "Carrera QA con IA (asincrónica)",
+      "en": "QA Career with AI (self-paced)",
+      "pt": "Carreira QA com IA (assíncrona)",
+      "de": "QA-Karriere mit KI (asynchron)"
+    },
+    "nombre_corto": {
+      "es": "Carrera QA con IA",
+      "en": "QA Career with AI",
+      "pt": "Carreira QA com IA",
+      "de": "QA-Karriere mit KI"
+    },
     "cohorte_actual": "asincronica",
     "tono": 1,
     "url": "https://academiaqa.com/courses/carrera-qa-con-ia/"
@@ -20,8 +40,18 @@
   {
     "id": "tu-estudio-de-video-dirigido-por-grok-bot",
     "tipo": "curso",
-    "nombre": { "es": "Tu estudio de video, dirigido por Grok Bot (asincrónico)", "en": "Your video studio, directed by Grok Bot (self-paced)" },
-    "nombre_corto": { "es": "Tu estudio de video con Grok Bot", "en": "Your video studio with Grok Bot" },
+    "nombre": {
+      "es": "Tu estudio de video, dirigido por Grok Bot (asincrónico)",
+      "en": "Your video studio, directed by Grok Bot (self-paced)",
+      "pt": "Seu estúdio de vídeo, dirigido pelo Grok Bot (assíncrono)",
+      "de": "Dein Videostudio, gesteuert von Grok Bot (asynchron)"
+    },
+    "nombre_corto": {
+      "es": "Tu estudio de video con Grok Bot",
+      "en": "Your video studio with Grok Bot",
+      "pt": "Seu estúdio de vídeo com Grok Bot",
+      "de": "Dein Videostudio mit Grok Bot"
+    },
     "cohorte_actual": "asincronica",
     "tono": 2,
     "url": "https://academiaqa.com/courses/tu-estudio-de-video-dirigido-por-grok-bot/"
