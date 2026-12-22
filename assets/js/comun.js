@@ -1,6 +1,14 @@
 import { publicables, CURSO_OTRO } from './validar.js';
 
-const IDIOMAS = ['es', 'en'];
+// es, en: los dos sitios. pt, de: solo simonethg.com/testimonios (selector de banderas homologado).
+const IDIOMAS = ['es', 'en', 'pt', 'de'];
+const IDIOMAS_AQA = ['es', 'en'];
+export const LOCALE = { es: 'es-AR', pt: 'pt-BR', en: 'en-US', de: 'de' };
+const INICIO_SG = { es: 'https://simonethg.com/es', pt: 'https://simonethg.com/pt', en: 'https://simonethg.com/', de: 'https://simonethg.com/de' };
+export const esSimonethg = () => document.documentElement.dataset.sitio === 'simonethg';
+const idiomasDelSitio = () => (esSimonethg() ? IDIOMAS : IDIOMAS_AQA);
+let traducciones = null;
+let avatares = null;
 const params = new URLSearchParams(window.location.search);
 let textos = {};
 
@@ -8,12 +16,16 @@ export const estado = { idioma: 'es', params };
 
 function idiomaInicial() {
   const pedido = params.get('lang');
-  if (IDIOMAS.includes(pedido)) return pedido;
+  if (idiomasDelSitio().includes(pedido)) return pedido;
   try {
     const guardado = localStorage.getItem('aqa-idioma');
-    if (IDIOMAS.includes(guardado)) return guardado;
+    if (idiomasDelSitio().includes(guardado)) return guardado;
   } catch { /* sin almacenamiento: se usa el idioma del navegador */ }
-  return (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+  const nav = (navigator.language || 'es').toLowerCase();
+  if (nav.startsWith('es')) return 'es';
+  if (esSimonethg() && nav.startsWith('pt')) return 'pt';
+  if (esSimonethg() && nav.startsWith('de')) return 'de';
+  return 'en';
 }
 
 export const t = (clave) => (clave in textos ? textos[clave] : clave);
@@ -25,9 +37,21 @@ async function leerJSON(ruta) {
 }
 
 export async function cargarIdioma(idioma) {
-  estado.idioma = IDIOMAS.includes(idioma) ? idioma : 'es';
+  estado.idioma = idiomasDelSitio().includes(idioma) ? idioma : 'es';
   textos = await leerJSON(`i18n/${estado.idioma}.json`);
-  document.documentElement.lang = estado.idioma;
+  document.documentElement.lang = LOCALE[estado.idioma] || estado.idioma;
+  if (esSimonethg()) {
+    // El logo con el nombre lleva siempre a la home del idioma actual.
+    const marca = document.querySelector('.marca__sg');
+    if (marca) marca.href = INICIO_SG[estado.idioma];
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('lang') !== estado.idioma) {
+        url.searchParams.set('lang', estado.idioma);
+        window.history.replaceState(null, '', url);
+      }
+    } catch { /* opcional */ }
+  }
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.setAttribute('alt', t(el.dataset.i18nAlt)); });
   document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
@@ -55,7 +79,7 @@ export function temaInicial() {
 
 export function formatearFecha(iso, opciones = { day: 'numeric', month: 'short' }) {
   const d = new Date(`${iso}T12:00:00`);
-  return new Intl.DateTimeFormat(estado.idioma === 'es' ? 'es-AR' : 'en-US', opciones).format(d);
+  return new Intl.DateTimeFormat(LOCALE[estado.idioma] || 'en-US', opciones).format(d);
 }
 
 
@@ -65,6 +89,11 @@ export async function cargarDatos() {
     leerJSON('data/cursos.json'), leerJSON('data/paises.json'), leerJSON('data/testimonios.json'),
   ]);
   const lista = Array.isArray(reales) ? reales : [];
+  if (esSimonethg()) {
+    // Traducciones y avatares: opcionales; si faltan, se usa el texto original y la inicial.
+    const opcional = async (ruta) => { try { return await leerJSON(ruta); } catch { return null; } };
+    [traducciones, avatares] = await Promise.all([opcional('data/traducciones.json'), opcional('data/avatares.json')]);
+  }
   const ctx = { cursos: cursos.map((c) => c.id), paises };
   const mensajes = publicables(lista, ctx).sort((a, b) => b.fecha.localeCompare(a.fecha));
   return { cursos, paises, mensajes, ctx };
@@ -72,7 +101,7 @@ export async function cargarDatos() {
 
 /** Nombre del país en el idioma de la página (ISO 3166-1 → texto), con el código como último recurso. */
 export function nombrePais(codigo) {
-  try { return new Intl.DisplayNames(estado.idioma, { type: 'region' }).of(codigo) || codigo; } catch { return codigo; }
+  try { return new Intl.DisplayNames(LOCALE[estado.idioma] || estado.idioma, { type: 'region' }).of(codigo) || codigo; } catch { return codigo; }
 }
 /** Países ordenados alfabéticamente según el idioma de la página. */
 export function paisesOrdenados(codigos) {
@@ -112,25 +141,46 @@ export function el(etiqueta, props = {}, ...hijos) {
 
 const ICONO_OK = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+/** Avatar de GitHub si la persona tiene foto real; si no, o si la imagen falla, la inicial. */
+function avatarDe(m, inicial) {
+  const letra = inicial.toUpperCase();
+  const info = esSimonethg() && avatares ? avatares[m.id] : null;
+  const base = el('span', { class: 'tarjeta__avatar', 'aria-hidden': 'true', text: letra });
+  if (!info || !info.foto) return base;
+  const img = el('img', {
+    class: 'tarjeta__foto', src: info.foto, alt: '', width: '40', height: '40', loading: 'lazy', decoding: 'async',
+  });
+  img.addEventListener('error', () => { img.remove(); base.textContent = letra; base.classList.remove('tarjeta__avatar--foto'); });
+  base.textContent = '';
+  base.classList.add('tarjeta__avatar--foto');
+  base.append(img);
+  return base;
+}
+
 /** Tarjeta de un mensaje: autor, estado «Aprobado» (pasó la revisión del PR), texto y etiquetas de curso o evento y fecha. */
 export function tarjetaMensaje(m, { cursos }, indice = 0) {
   const tono = tonoDe(cursos, m.curso);
   // Formato nuevo: rol + país (ISO). Los archivos viejos traen rol_o_pais en un solo texto.
-  const subtitulo = [m.rol, m.pais ? nombrePais(m.pais) : null].filter(Boolean).join(' · ') || m.rol_o_pais || '';
+  const tr = esSimonethg() && estado.idioma !== 'es' && traducciones && traducciones.mensajes ? (traducciones.mensajes[m.id] || {})[estado.idioma] : null;
+  const rol = (tr && tr.rol) || m.rol;
+  const mensaje = (tr && tr.mensaje) || m.mensaje;
+  const subtitulo = [rol, m.pais ? nombrePais(m.pais) : null].filter(Boolean).join(' · ') || m.rol_o_pais || '';
+  const otroTr = esSimonethg() && estado.idioma !== 'es' && traducciones && traducciones.curso_otro && m.curso_otro
+    ? (traducciones.curso_otro[m.curso_otro] || {})[estado.idioma] : null;
   const inicial = [...m.nombre_visible.trim()][0] || '·';
   const aprobado = el('span', { class: 'estado-aprobado' });
   aprobado.insertAdjacentHTML('afterbegin', ICONO_OK); // SVG fijo del código, sin datos de alumnos
   aprobado.append(t('aprobado'));
   const li = el('li', { class: 'tarjeta', 'data-tono': String(tono) },
     el('div', { class: 'tarjeta__cab' },
-      el('span', { class: 'tarjeta__avatar', 'aria-hidden': 'true', text: inicial.toUpperCase() }),
+      avatarDe(m, inicial),
       el('div', { class: 'tarjeta__autor' },
         el('p', { class: 'tarjeta__nombre', text: m.nombre_visible }),
         subtitulo ? el('p', { class: 'tarjeta__rol', text: subtitulo }) : null),
       aprobado),
-    el('blockquote', { class: 'tarjeta__mensaje' }, el('p', { text: m.mensaje })),
+    el('blockquote', { class: 'tarjeta__mensaje' }, el('p', { text: mensaje, lang: tr && tr.mensaje ? null : (estado.idioma !== 'es' && esSimonethg() ? 'es' : null) })),
     el('ul', { class: 'tarjeta__etiquetas', 'aria-label': t('etiquetas') },
-      el('li', { class: 'etiqueta etiqueta--curso', text: m.curso === CURSO_OTRO ? m.curso_otro : nombreCurso(cursos, m.curso, true) }),
+      el('li', { class: 'etiqueta etiqueta--curso', text: m.curso === CURSO_OTRO ? (otroTr || m.curso_otro) : nombreCurso(cursos, m.curso, true) }),
       el('li', { class: 'tarjeta__fecha' },
         el('time', { datetime: m.fecha, text: formatearFecha(m.fecha, { day: '2-digit', month: '2-digit', year: 'numeric' }) }))));
   // Variable de animación por CSSOM (permitido por la CSP, a diferencia de style="...").
